@@ -14,7 +14,7 @@ let L,D,TW,ST,MAP,SUM={},tags,sel="";
 
 function itemHTML(i){
   const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
-  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum">${esc(SUM[i.id][0])}<small>${SUM[i.id][1]?"AI 摘要":"AI 譯自標題"}</small></p>`:""}
+  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum"><small>${SUM[i.id][1]?"AI 摘要":"AI 譯自標題"}</small>${esc(SUM[i.id][0])}</p>`:""}
   <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
 
 function stamp(){

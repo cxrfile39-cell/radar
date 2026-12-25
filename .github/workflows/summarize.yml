@@ -39,7 +39,7 @@ jobs:
           ls ~/llm/*.whl 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" pip wheel --no-deps -w ~/llm llama-cpp-python==0.3.38
           pip install -r requirements.txt opencc-python-reimplemented==0.1.7 ~/llm/*.whl
       - name: 產生摘要
-        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 75
+        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 8
       - name: 儲存摘要
         run: |
           git config user.name "github-actions[bot]"
