@@ -144,9 +144,14 @@ if(btn){
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
   addEventListener("appinstalled",()=>btn.hidden=true);
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  btn.onclick=async()=>{
+  const ua=navigator.userAgent,android=/Android/.test(ua),inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+  btn.onclick=()=>{
     if(ask){const a=ask;ask=null;a.prompt();return}
-    $("ol",dlg).innerHTML=(ios?["用 Safari 開啟這個網頁","點「分享」按鈕（方框加向上箭頭）","往下找到「加入主畫面」，再點「加入」"]:/Android/.test(navigator.userAgent)?["用 Chrome 開啟這個網頁","點右上角的選單（三個點）","選「加到主畫面」或「安裝應用程式」"]:["用 Chrome 或 Edge 開啟這個網頁","點網址列右側的安裝圖示","或從瀏覽器選單選「安裝」"]).map(t=>`<li>${t}</li>`).join("");
+    const steps=inApp?["你正在 LINE 或其他 App 的內建瀏覽器裡，這裡不能加到主畫面",`點右上角或右下角的選單，選「用${ios?" Safari ":"預設瀏覽器"}開啟」`,"開啟後再按一次「加到主畫面」"]
+      :ios?["點瀏覽器的「分享」按鈕（方框加向上箭頭）","往下滑，點「加入主畫面」","點右上角「加入」"]
+      :android?["點瀏覽器右上角的選單（三個點）","選「加到主畫面」或「安裝應用程式」","點「安裝」或「新增」"]
+      :["用 Chrome 或 Edge 開啟這個網頁","點網址列右側的安裝圖示，或從瀏覽器選單選「安裝」"];
+    $("ol",dlg).innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
     dlg.showModal()};
   $("button",dlg).onclick=()=>dlg.close()}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

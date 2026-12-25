@@ -69,3 +69,4 @@ dialog ol{padding-left:1.3em;margin:12px 0 18px}dialog li{margin:6px 0}
 .door h2{font-size:30px}.door ol{margin:12px 0 0;padding-left:1.25em}.door li{padding:2px 0}.door p{font-size:14px;opacity:.9;margin-top:2px}
 @media(min-width:820px){h1{font-size:42px}main.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px}main.two>.wide{grid-column:1/-1}.charts{grid-template-columns:repeat(3,1fr)}.tools{grid-template-columns:2fr 1fr 1fr 1fr}.tools input{grid-column:auto}.home{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){.chip,.shape{transition:fill .15s,background .15s}}
+.top-btn{margin-top:10px;padding:8px 16px}.top-btn[hidden]{display:none}
