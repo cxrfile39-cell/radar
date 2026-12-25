@@ -99,6 +99,7 @@ function chart(id,title,desc,pack,series,unit,bars){
   svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=()=>{cur.setAttribute("visibility","hidden");$(".tip",el).textContent=read(n-1)}}
 
 function taiwan(){
+  if(!TW?.dengue&&!TW?.ili&&!TW?.ev){$(".charts").outerHTML=`<p class="empty">自動更新目前連不上疾管署的統計主機，因此沒有圖表。請直接查看 <a href="https://nidss.cdc.gov.tw" target="_blank" rel="noopener noreferrer">傳染病統計資料查詢系統</a>。</p>`;return}
   const u=k=>TW?.[k]?`資料抓取於 ${ymd(TW[k].updated)}`:"";
   const d=TW?.dengue,cz=v=>v.map(([n,c])=>`${esc(n)} ${c} 例`).join("、");
   chart("c1","登革熱確定病例",`每週病例數，依發病日。最近幾週會因通報延遲而偏低。${u("dengue")}`,d,d&&[{n:"本土",v:d.data.local},{n:"境外移入",v:d.data.imported}],"例",true);

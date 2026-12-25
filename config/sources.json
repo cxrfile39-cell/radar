@@ -301,19 +301,6 @@
    "home": "https://news.un.org/ar/"
   },
   {
-   "id": "un_fr",
-   "name": "聯合國新聞（法文）",
-   "url": "https://news.un.org/feed/subscribe/fr/news/all/rss.xml",
-   "lang": "fr",
-   "kind": "intl",
-   "radar": [
-    "epidemic",
-    "war"
-   ],
-   "filter": true,
-   "home": "https://news.un.org/fr/"
-  },
-  {
    "id": "un_es",
    "name": "聯合國新聞（西文）",
    "url": "https://news.un.org/feed/subscribe/es/news/all/rss.xml",

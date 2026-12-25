@@ -2482,6 +2482,7 @@
  },
  "mask": {
   "en": [
+   "African swine fever",
    "trade truce",
    "tariff truce",
    "chip war",
@@ -2512,6 +2513,8 @@
    "warner"
   ],
   "zh": [
+   "非洲豬瘟",
+   "非洲猪瘟",
    "泰倫加納",
    "特倫甘納",
    "特伦甘纳",
@@ -2567,11 +2570,13 @@
    "미국프로야구"
   ],
   "fr": [
+   "peste porcine",
    "Seconde Guerre mondiale",
    "guerre commerciale",
    "trêve commerciale"
   ],
   "es": [
+   "peste porcina",
    "tregua arancelaria",
    "tregua comercial",
    "Segunda Guerra Mundial",
@@ -2583,6 +2588,9 @@
    "Handelskrieg"
   ],
   "pt": [
+   "trégua comercial",
+   "trégua tarifária",
+   "peste suína",
    "Segunda Guerra Mundial",
    "guerra comercial"
   ],

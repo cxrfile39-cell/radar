@@ -472,10 +472,6 @@ def advisories():
     for v in out:
         if v["disease"] in wide:
             v["global"] = True  # 全球一體適用，不用來替地圖上色
-    print("疫情等級欄位值", Counter(col(x, "severity_level") for x in rs), Counter(col(x, "alert_title") for x in rs).most_common(5))
-    dump("advisory_values.json", {"levels": Counter(col(x, "severity_level") for x in rs), "recent": [
-        {k: v for k, v in x.items() if k in ("effective", "alert_title", "severity_level", "alert_disease", "areaDesc", "areaDetail", "instruction")}
-        for x in sorted(rs, key=lambda x: iso(mkdate(col(x, "effective"))) or "")[-60:]]})
     return sorted(out, key=lambda v: (-v["level"], v["date"]), reverse=False)
 
 
