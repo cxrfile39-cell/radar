@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """每日抓取、分類、整合。輸出 data/*.json 供網頁讀取。單一來源失敗不影響其他來源。"""
-import csv, hashlib, io, json, re, sys, time, unicodedata, urllib.robotparser
+import csv, hashlib, io, json, re, sys, time, unicodedata, urllib.robotparser, zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -38,6 +38,10 @@ def norm(s):
     return unicodedata.normalize("NFKC", s or "").replace("’", "'").replace("ʼ", "'")
 
 
+# 拉丁字母的詞界：中日文緊貼英文縮寫（新疆MERS疫情）也要認得
+LB, LE = r"(?<![A-Za-z0-9\u00c0-\u024f])", r"(?![A-Za-z0-9\u00c0-\u024f])"
+
+
 def pattern(term, lang):
     t = norm(term)
     if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", t):
@@ -49,12 +53,12 @@ def pattern(term, lang):
     if re.search(r"[\u0400-\u04ff]", t):
         if t.isupper() or len(t) < 5:
             return r"(?<!\w)" + re.escape(t) + r"(?!\w)"
-        stem = re.sub(r"[аяоеиіїыйьую]{1,2}$", "", t) if len(t) > 5 else t
-        return r"(?<!\w)" + re.escape(stem).replace(r"\ ", r"\w{0,3}\s+") + r"\w{0,5}(?!\w)"
+        stem = re.sub(r"[аяоеиіїыйьую]$", "", t)
+        return r"(?<!\w)" + re.escape(stem).replace(r"\ ", r"\w{0,3}\s+") + r"\w{0,6}(?!\w)"
     # 短的全大寫縮寫要分大小寫（US、PLA、UK）
     if t.replace(".", "").isupper() and len(t) <= 4:
-        return r"(?<!\w)(?-i:" + re.escape(t) + r")(?!\w)"
-    return r"(?<!\w)" + re.escape(t) + r"(?:'s|s)?(?!\w)"
+        return LB + r"(?-i:" + re.escape(t) + ")" + LE
+    return LB + re.escape(t) + r"(?:'s|s)?" + LE
 
 
 class Tagger:
@@ -90,6 +94,7 @@ class Tagger:
 tag_country, tag_disease, tag_war = Tagger(CTY), Tagger(TOP["diseases"]), Tagger(TOP["war"])
 COMBAT = {"strike", "missile", "talks", "drill", "nuclear"}
 IMPACT = {"energy", "shipping", "food", "medicine", "sanction"}
+HOT = {"IR", "IQ", "RU", "UA", "YE", "SA", "IL", "QA", "AE", "KW", "VE", "SY", "LB", "LY", "SD"}
 INDOPAC = {"TW", "CN", "JP", "KP", "KR", "PH", "VN", "TH", "KH", "MM", "AU", "ID", "MY", "SG"}
 
 
@@ -101,6 +106,8 @@ def classify(item, src, radar):
         d = tag_disease(t, l)
         if len(d) > 1 and "outbreak" in d:
             d.remove("outbreak")
+        if "covid" in d and "mers" in d:
+            d.remove("covid")
         if len(d) > 1 and "avian" in d and "flu" in d:
             d.remove("flu")
         if src.get("filter") and not d:
@@ -122,7 +129,7 @@ def classify(item, src, radar):
             sec.append("conflict")
         if not sec:
             sec.append("conflict")
-    if w & IMPACT and (w & COMBAT or src.get("impact") or "sanction" in w or "shipping" in w):
+    if w & IMPACT and (w & COMBAT or src.get("impact") and set(c) & HOT or "sanction" in w or "shipping" in w):
         sec.append("impact")
     if not sec:
         return None
@@ -153,14 +160,14 @@ def allowed(url):
 def get(url, tries=2, limit=60, **kw):
     for i in range(tries):
         try:
-            r = S.get(url, timeout=(10, 30), stream=True, **kw)
+            r = S.get(url, timeout=(20, 45), stream=True, **kw)
             r.raise_for_status()
             end, buf = time.monotonic() + limit, []
             for c in r.iter_content(1 << 16):  # 限制總下載時間，避免極慢的網站卡住整次更新
                 buf.append(c)
                 if time.monotonic() > end:
                     r.close()
-                    raise requests.Timeout()
+                    raise ValueError(f"下載太慢（{limit} 秒只收到 {sum(map(len, buf)) >> 10} KB）")
             r._content = b"".join(buf)
             return r
         except requests.RequestException as e:
@@ -280,66 +287,67 @@ def reason(e):
     if r is not None:
         return f"網站回應錯誤 {r.status_code}"
     if isinstance(e, requests.Timeout):
-        return "連線逾時"
+        return "連線逾時" if isinstance(e, requests.ConnectTimeout) else "網站太久沒有回應"
     if isinstance(e, requests.ConnectionError):
         return "無法連線"
     return str(e)[:120] or type(e).__name__
 
 
-def search_gdelt():
-    """用 GDELT 每日主動搜尋各語言新聞。它限制約 5 秒一次查詢。"""
-    g, stats, res = CFG["gdelt"], [], {"epidemic": [], "war": []}
-    end = time.monotonic() + 600  # 最多花 10 分鐘，超過就留到明天
-    # 每天輪替起始語言，時間不夠時不會總是漏掉同一批
-    langs = list(g["langs"].items())
-    k = NOW.toordinal() % len(langs)
-    for name, lang in langs[k:] + langs[:k]:
-        st = {"id": "gdelt_" + lang, "name": "全球新聞搜尋（GDELT）", "lang": lang, "kind": "search", "radar": ["epidemic", "war"],
-              "home": "https://www.gdeltproject.org", "ok": False, "read": 0, "kept": 0}
-        errs = []
-        for radar, q in g["queries"].items():
-            js = None
-            for wait in (6, 15, 30):
-                if time.monotonic() + wait > end:
-                    errs.append("本次搜尋時間用完")
-                    break
-                time.sleep(wait)
-                try:
-                    r = S.get(g["endpoint"], timeout=(10, 30), params={"query": f"{q} sourcelang:{name}", "mode": "artlist",
-                              "format": "json", "maxrecords": 100, "timespan": "36h", "sort": "hybridrel"})
-                    if r.status_code == 429:
-                        errs.append("查詢過於頻繁")
-                        continue
-                    r.raise_for_status()
-                    js = json.loads(r.text, strict=False)
-                    break
-                except requests.RequestException as e:
-                    errs.append(reason(e))
-                except ValueError:
-                    errs.append("回應不是有效資料")
-            if js is None:
+def gkg(stamp, translated):
+    """讀一個 15 分鐘索引檔，產生（日期, 網域, 網址, 主題, 語言, 標題）。"""
+    r = get(f'{CFG["gdelt"]["base"]}{stamp}{".translation" if translated else ""}.gkg.csv.zip', tries=1)
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z, z.open(z.namelist()[0]) as f:
+        for ln in io.TextIOWrapper(f, "utf-8", "replace", newline="\n"):
+            c = ln.rstrip("\n").split("\t")
+            if len(c) < 27:
                 continue
-            for a in js.get("articles", []):
-                title = clean(a.get("title"))
-                if lang in CJK:
-                    title = re.sub(r"(?<=[^\x00-\x7f]) (?=[^\x00-\x7f])", "", title)
-                title = re.sub(r" ([,.:;!?%])", r"\1", title)
-                try:
-                    dt = datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-                except (KeyError, ValueError):
-                    dt = None
-                src = {"id": "gdelt", "name": a.get("domain", ""), "kind": "search", "lang": lang, "filter": True}
-                it = item(src, title, a.get("url", ""), dt)
-                st["read"] += 1
-                c = it and classify(it, src, radar)
-                if c:
-                    res[radar].append(c)
-                    st["kept"] += 1
-            st["ok"] = True
-        if not st["ok"] or (errs and not st["read"]):
-            st["ok"], st["error"] = False, errs[-1] if errs else "沒有結果"
-        stats.append(st)
-    return stats, res
+            m = re.search(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", c[26])
+            if m:
+                g = re.search(r"srclc:(\w+)", c[25])
+                yield c[1], c[3], c[4], c[7], g[1] if g else "eng", m[1]
+
+
+def search_gdelt():
+    """每日主動搜尋：掃描 GDELT 過去 24 小時的多語新聞索引（每小時取一份）。"""
+    g, res = CFG["gdelt"], {"epidemic": [], "war": []}
+    st = {l: {"id": "gdelt_" + l, "name": "全球新聞搜尋（GDELT）", "lang": l, "kind": "search", "radar": ["epidemic", "war"],
+              "home": "https://www.gdeltproject.org", "ok": False, "read": 0, "kept": 0} for l in g["langs"].values()}
+    n, dom, seen, err = Counter(), Counter(), set(), ""
+    end = time.monotonic() + 720
+    base = (NOW - timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+    for h in range(g["hours"]):
+        for tr in (True, False):
+            if time.monotonic() > end:
+                err = err or "本次搜尋時間用完"
+                break
+            stamp = (base - timedelta(hours=h)).strftime("%Y%m%d%H%M%S")
+            try:
+                for d, domain, url, themes, lc, title in gkg(stamp, tr):
+                    lang = g["langs"].get(lc)
+                    if not lang:
+                        continue
+                    st[lang]["ok"] = True
+                    st[lang]["read"] += 1
+                    for radar, codes in g["themes"].items():
+                        if n[radar, lang] >= g["per_lang"] or dom[radar, domain] >= g["per_domain"] or (radar, title) in seen:
+                            continue
+                        if not any(t in themes for t in codes):
+                            continue
+                        seen.add((radar, title))
+                        src = {"id": "gdelt", "name": domain, "kind": "search", "lang": lang, "filter": True}
+                        it = item(src, title, url, datetime.strptime(d, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc))
+                        c = it and classify(it, src, radar)
+                        if c and c["countries"]:
+                            res[radar].append(c)
+                            n[radar, lang] += 1
+                            dom[radar, domain] += 1
+                            st[lang]["kept"] += 1
+            except Exception as e:  # 個別時段缺檔很常見，跳過
+                err = reason(e)
+    for x in st.values():
+        if not x["ok"]:
+            x["error"] = err or "沒有這個語言的新聞"
+    return list(st.values()), res
 
 
 # ---------- 整合 ----------
@@ -392,8 +400,17 @@ def focus(items, days=3, top=12):
                     "sections": sorted({s for i in v for s in i.get("sections", [])})})
     out.sort(key=lambda f: (f["sources"] + 3 * min(f["official"], 2), f["count"]), reverse=True)
     # 每個國家最多 3 個焦點，避免版面被單一戰區佔滿
-    n, res = Counter(), []
+    n, res, sets = Counter(), [], []
     for f in out:
+        ids = {i["id"] for i in g[f["country"], f["tag"]]}
+        # 同一批報導同時提到兩國（烏俄停火）就併成一個焦點
+        twin = next((r for r, s in sets if r["tag"] == f["tag"] and len(ids & s) >= 0.6 * len(ids)), None)
+        if twin:
+            twin.setdefault("with", [])
+            if len(twin["with"]) < 2 and len(ids) >= 0.3 * twin["count"]:
+                twin["with"].append(f["country"])
+            continue
+        sets.append((f, ids))
         if n[f["country"]] < 3:
             n[f["country"]] += 1
             res.append(f)
@@ -429,6 +446,10 @@ def level_of(s):
     return 0
 
 
+# 2020 年的新冠警示已由 2023 年的「新冠併發重症」取代，但開放資料仍保留舊列
+SUPERSEDED = {"嚴重特殊傳染性肺炎"}
+
+
 def advisories():
     r = get("https://www.cdc.gov.tw/CountryEpidLevel/ExportCSV?type=0&fileName=TCDCTravelAlertAll.csv", limit=240)
     latest = {}
@@ -436,7 +457,7 @@ def advisories():
     for x in rs:
         dt = mkdate(col(x, "effective"))
         area, dis, sev = col(x, "areaDesc"), col(x, "alert_disease"), col(x, "severity_level")
-        if not dt or not area:
+        if not dt or not area or dis in SUPERSEDED:
             continue
         for a in to_a2(col(x, "ISO3166"), area, col(x, "areaDesc_EN")):
             k = (a, dis, col(x, "areaDetail"))
@@ -447,6 +468,14 @@ def advisories():
     out = [v for _, v in latest.values() if v["level"]]
     if not out:
         raise ValueError(f"欄位格式可能改變（讀到 {len(rs)} 列）")
+    wide = {d for d, k in Counter(d for d, _ in {(v["disease"], v["country"]) for v in out}).items() if k >= 150}
+    for v in out:
+        if v["disease"] in wide:
+            v["global"] = True  # 全球一體適用，不用來替地圖上色
+    print("疫情等級欄位值", Counter(col(x, "severity_level") for x in rs), Counter(col(x, "alert_title") for x in rs).most_common(5))
+    dump("advisory_values.json", {"levels": Counter(col(x, "severity_level") for x in rs), "recent": [
+        {k: v for k, v in x.items() if k in ("effective", "alert_title", "severity_level", "alert_disease", "areaDesc", "areaDetail", "instruction")}
+        for x in sorted(rs, key=lambda x: iso(mkdate(col(x, "effective"))) or "")[-60:]]})
     return sorted(out, key=lambda v: (-v["level"], v["date"]), reverse=False)
 
 

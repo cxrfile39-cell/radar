@@ -9,9 +9,11 @@ C = [("日本腦炎病例增加", "zh", []), ("尼日利亞霍亂", "zh", ["NG"]
      ("غارات إسرائيلية على غزة", "ar", ["IL", "PS"]), ("북한 미사일 발사", "ko", ["KP"]), ("인도주의 지원", "ko", []),
      ("цены на газ", "ru", []), ("北朝鮮がミサイル発射", "ja", ["KP"]), ("Guerre en Ukraine", "fr", ["UA"]),
      ("Nipah virus infection-India", "en", ["IN"]), ("Mpox clade Ia-Germany", "en", ["DE"]), ("南スーダンで戦闘", "ja", ["SS"])]
-D = [("鳥インフルエンザ 確認", "ja", ["avian"]), ("Masern in Berlin", "de", ["measles"]), ("H5N1 bird flu", "en", ["avian"]),
+C += [("新疆 MERS 三病例", "zh", ["CN"]), ("印度泰倫加納州立百病毒", "zh", ["IN"]), ("В Китае зарегистрированы", "ru", ["CN"]),
+      ("RD Congo: ébola", "es", ["CD"]), ("грузы доставлены", "ru", [])]
+D = [("中國新疆新增3例MERS確診", "zh", ["mers"]), ("鳥インフルエンザ 確認", "ja", ["avian"]), ("Masern in Berlin", "de", ["measles"]), ("H5N1 bird flu", "en", ["avian"]),
      ("вспышка холеры", "ru", ["cholera"]), ("Middle East respiratory syndrome (MERS) - China", "en", ["mers"])]
-W = [("heart attack study", "en", []), ("trade war", "en", []), ("ロシア軍がミサイル攻撃", "ja", ["missile", "strike"]),
+W = [("US, China agree to extend trade truce", "en", []), ("heart attack study", "en", []), ("trade war", "en", []), ("ロシア軍がミサイル攻撃", "ja", ["missile", "strike"]),
      ("共機擾台", "zh", ["drill"]), ("Drohnenangriff auf Kiew", "de", ["missile"])]
 
 

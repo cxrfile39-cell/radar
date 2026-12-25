@@ -43,8 +43,9 @@ function pick(c,scroll){
   const box=$("#dossier");if(!c){box.innerHTML=`<p class="empty">在地圖點一個國家，或從選單選擇。</p>`;return}
   let h="";
   if(page==="epidemic"){
-    const a=(TW?.advisories?.data||[]).filter(x=>x.country===c).sort((a,b)=>b.level-a.level);
-    h+=!TW?.advisories?`<p class="empty">旅遊疫情等級暫時讀不到，請直接查詢疾管署。</p>`:a.length?a.map(x=>`<div class="adv"><span class="lv v${x.level}">第 ${x.level} 級</span><span>${esc(x.disease)}${x.detail?`（${esc(x.detail)}）`:""}</span><small>${ymd(x.date)} 發布</small></div>`).join(""):`<p class="empty">目前沒有查到疾管署旅遊疫情建議。這不代表沒有風險。</p>`}
+    const g={};(TW?.advisories?.data||[]).filter(x=>x.country===c).forEach(x=>{const k=x.disease+x.level,o=g[k]??={...x,ds:[]};if(x.detail)o.ds.push(x.detail);if(x.date>o.date)o.date=x.date});
+    const a=Object.values(g).sort((a,b)=>(!!a.global-!!b.global)||b.level-a.level);
+    h+=!TW?.advisories?`<p class="empty">旅遊疫情等級暫時讀不到，請直接查詢疾管署。</p>`:a.length?a.map(x=>`<div class="adv"><span class="lv v${x.level}">第 ${x.level} 級</span><span>${esc(x.disease)}${x.global?"（全球）":x.ds.length?`（${esc(x.ds.join("、"))}）`:""}</span><small>${ymd(x.date)} 發布</small></div>`).join(""):`<p class="empty">目前沒有查到疾管署旅遊疫情建議。這不代表沒有風險。</p>`}
   const m=D.items.filter(i=>i.countries.includes(c));
   h+=m.length?`<ul>${m.slice(0,8).map(itemHTML).join("")}</ul>${m.length>8?`<button class="more" id="all">在下方列出全部 ${m.length} 則</button>`:""}`:`<p class="empty">近 14 天沒有${esc(L.countries[c])}的相關消息。</p>`;
   box.innerHTML=h;const al=$("#all");if(al)al.onclick=()=>{F.country=c;list(true);$("#news").scrollIntoView()};
@@ -52,7 +53,7 @@ function pick(c,scroll){
 
 function focusList(){
   const by=Object.fromEntries(D.items.map(i=>[i.id,i]));
-  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc(L.countries[f.country])}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
+  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
 
 const F={q:"",tag:"",lang:"",kind:"",sec:"",country:"",n:25};
 function list(reset){
@@ -114,7 +115,7 @@ async function radar(){
   stamp();if(!D||!L||!MAP)return;
   tags=page==="war"?L.war:L.diseases;
   const since=Date.now()-6048e5;D.items.forEach(i=>{if(Date.parse(i.date)>since)i.countries.forEach(c=>counts[c]=(counts[c]||0)+1)});
-  (TW?.advisories?.data||[]).forEach(a=>levels[a.country]=Math.max(levels[a.country]||0,a.level));
+  (TW?.advisories?.data||[]).forEach(a=>{if(!a.global)levels[a.country]=Math.max(levels[a.country]||0,a.level)});
   const has=new Set([...Object.keys(levels),...D.items.flatMap(i=>i.countries)]);
   $("#country").innerHTML=`<option value="">選擇國家或地區</option>`+Object.entries(L.countries).filter(([c])=>page==="epidemic"||has.has(c)).sort((a,b)=>(counts[b[0]]||0)-(counts[a[0]]||0)||a[1].localeCompare(b[1],"zh-Hant")).map(([c,n])=>`<option value="${c}">${esc(n)}${counts[c]?`（近 7 天 ${counts[c]} 則）`:""}</option>`).join("");
   $("#country").onchange=e=>pick(e.target.value);
@@ -124,7 +125,7 @@ async function radar(){
 
 async function home(){
   const[l,e,w,s]=await Promise.all(["labels","epidemic","war","status"].map(f=>opt(`data/${f}.json`)));L=l;
-  const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc(l.countries[f.country])}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
+  const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc([f.country,...f.with||[]].map(c=>l.countries[c]).join("、"))}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
   fill("#fe",e,"diseases");fill("#fw",w,"war");
   $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天早上自動查核。`:"尚無資料，第一次自動更新完成後就會顯示。"}
 

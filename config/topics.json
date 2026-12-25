@@ -71,6 +71,7 @@
      "Middle East respiratory syndrome"
     ],
     "zh": [
+     "MERS",
      "中東呼吸症候群",
      "中东呼吸综合征",
      "中東呼吸綜合症"
@@ -78,6 +79,10 @@
     "ja": [
      "中東呼吸器症候群",
      "MERS"
+    ],
+    "ru": [
+     "MERS",
+     "ближневосточный респираторный"
     ],
     "ko": [
      "메르스"
@@ -89,13 +94,16 @@
      "MERS"
     ],
     "es": [
-     "MERS"
+     "MERS",
+     "MERS-CoV"
     ],
     "de": [
-     "MERS"
+     "MERS",
+     "MERS-CoV"
     ],
     "pt": [
-     "MERS"
+     "MERS",
+     "MERS-CoV"
     ]
    }
   },
@@ -1253,6 +1261,90 @@
     ]
    }
   },
+  "anthrax": {
+   "zh": "炭疽病",
+   "kw": {
+    "en": [
+     "anthrax"
+    ],
+    "zh": [
+     "炭疽"
+    ],
+    "ja": [
+     "炭疽"
+    ],
+    "ko": [
+     "탄저"
+    ],
+    "ru": [
+     "сибирская язва",
+     "сибирской язвы"
+    ],
+    "ar": [
+     "الجمرة الخبيثة"
+    ],
+    "fr": [
+     "maladie du charbon"
+    ],
+    "es": [
+     "ántrax",
+     "carbunco"
+    ],
+    "de": [
+     "Milzbrand"
+    ],
+    "pt": [
+     "antraz"
+    ]
+   }
+  },
+  "hiv": {
+   "zh": "愛滋與性傳染病",
+   "kw": {
+    "en": [
+     "HIV",
+     "syphilis",
+     "gonorrhoea",
+     "gonorrhea"
+    ],
+    "zh": [
+     "愛滋",
+     "艾滋",
+     "HIV",
+     "梅毒",
+     "淋病"
+    ],
+    "ja": [
+     "エイズ",
+     "HIV",
+     "梅毒"
+    ],
+    "ko": [
+     "에이즈",
+     "매독"
+    ],
+    "ru": [
+     "ВИЧ",
+     "сифилис"
+    ],
+    "fr": [
+     "VIH",
+     "syphilis"
+    ],
+    "es": [
+     "VIH",
+     "sífilis"
+    ],
+    "de": [
+     "HIV",
+     "Syphilis"
+    ],
+    "pt": [
+     "HIV",
+     "sífilis"
+    ]
+   }
+  },
   "amr": {
    "zh": "抗藥性細菌",
    "kw": {
@@ -2390,6 +2482,11 @@
  },
  "mask": {
   "en": [
+   "trade truce",
+   "tariff truce",
+   "chip war",
+   "tech war",
+   "culture war",
    "heart attack",
    "shark attack",
    "trade war",
@@ -2415,6 +2512,13 @@
    "warner"
   ],
   "zh": [
+   "泰倫加納",
+   "特倫甘納",
+   "特伦甘纳",
+   "貿易休戰",
+   "关税休战",
+   "贸易休战",
+   "關稅休戰",
    "貿易戰爭",
    "貿易戰",
    "贸易战",
@@ -2438,6 +2542,8 @@
    "疫情期間"
   ],
   "ja": [
+   "貿易休戦",
+   "関税休戦",
    "日本脳炎",
    "貿易戦争",
    "第二次世界大戦",
@@ -2450,6 +2556,8 @@
    "インド洋"
   ],
   "ko": [
+   "무역휴전",
+   "관세휴전",
    "인도주의",
    "인도적",
    "일본뇌염",
@@ -2460,9 +2568,12 @@
   ],
   "fr": [
    "Seconde Guerre mondiale",
-   "guerre commerciale"
+   "guerre commerciale",
+   "trêve commerciale"
   ],
   "es": [
+   "tregua arancelaria",
+   "tregua comercial",
    "Segunda Guerra Mundial",
    "guerra comercial"
   ],
@@ -2476,6 +2587,8 @@
    "guerra comercial"
   ],
   "ar": [
+   "الهدنة التجارية",
+   "الحرب التجارية",
    "الحرب العالمية الثانية"
   ],
   "ru": [

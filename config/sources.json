@@ -35,20 +35,9 @@
     "epidemic"
    ],
    "type": "who_don",
+   "keep_days": 30,
    "opendata": true,
    "home": "https://www.who.int/emergencies/disease-outbreak-news"
-  },
-  {
-   "id": "who_news",
-   "name": "WHO 新聞",
-   "url": "https://www.who.int/rss-feeds/news-english.xml",
-   "lang": "en",
-   "kind": "intl",
-   "radar": [
-    "epidemic"
-   ],
-   "filter": true,
-   "home": "https://www.who.int/news"
   },
   {
    "id": "who_afro",
@@ -95,6 +84,7 @@
    "radar": [
     "epidemic"
    ],
+   "keep_days": 30,
    "home": "https://www.ecdc.europa.eu"
   },
   {
@@ -106,6 +96,7 @@
    "radar": [
     "epidemic"
    ],
+   "keep_days": 30,
    "home": "https://www.ecdc.europa.eu"
   },
   {
@@ -117,6 +108,7 @@
    "radar": [
     "epidemic"
    ],
+   "keep_days": 30,
    "home": "https://www.ecdc.europa.eu"
   },
   {
@@ -144,18 +136,6 @@
    "home": "https://wwwnc.cdc.gov/eid"
   },
   {
-   "id": "cidrap",
-   "name": "CIDRAP",
-   "url": "https://www.cidrap.umn.edu/rss.xml",
-   "lang": "en",
-   "kind": "media",
-   "radar": [
-    "epidemic"
-   ],
-   "filter": true,
-   "home": "https://www.cidrap.umn.edu"
-  },
-  {
    "id": "hkgov",
    "name": "香港政府新聞公報",
    "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
@@ -180,19 +160,6 @@
    "filter": true,
    "default_country": "JP",
    "home": "https://www.mhlw.go.jp"
-  },
-  {
-   "id": "kdca",
-   "name": "韓國疾病管理廳",
-   "url": "https://www.korea.kr/rss/dept_kdca.xml",
-   "lang": "ko",
-   "kind": "official",
-   "radar": [
-    "epidemic"
-   ],
-   "filter": true,
-   "default_country": "KR",
-   "home": "https://www.korea.kr"
   },
   {
    "id": "spf",
@@ -243,6 +210,43 @@
    ],
    "filter": true,
    "home": "https://www.bbc.com/news/health"
+  },
+  {
+   "id": "stat",
+   "name": "STAT News",
+   "url": "https://www.statnews.com/feed/",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.statnews.com"
+  },
+  {
+   "id": "afd",
+   "name": "Avian Flu Diary",
+   "url": "https://afludiary.blogspot.com/feeds/posts/default?alt=rss",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://afludiary.blogspot.com"
+  },
+  {
+   "id": "yna_health",
+   "name": "韓聯社 健康",
+   "url": "https://www.yna.co.kr/rss/health.xml",
+   "lang": "ko",
+   "kind": "public",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "KR",
+   "home": "https://www.yna.co.kr"
   },
   {
    "id": "cna_health",
@@ -694,16 +698,16 @@
    "home": "https://tass.com"
   },
   {
-   "id": "toi",
-   "name": "Times of Israel",
-   "url": "https://www.timesofisrael.com/feed/",
+   "id": "jpost",
+   "name": "Jerusalem Post",
+   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
    "lang": "en",
    "kind": "media",
    "radar": [
     "war"
    ],
    "filter": true,
-   "home": "https://www.timesofisrael.com"
+   "home": "https://www.jpost.com"
   },
   {
    "id": "usni",
@@ -745,24 +749,39 @@
   }
  ],
  "gdelt": {
-  "note": "GDELT 每日主動搜尋：以英文概念查詢各語言新聞",
-  "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
-  "queries": {
-   "epidemic": "(outbreak OR epidemic OR \"infectious disease\" OR \"bird flu\" OR measles OR cholera OR dengue OR mpox)",
-   "war": "(airstrike OR missile OR ceasefire OR \"military exercise\" OR shelling OR \"drone attack\" OR sanctions)"
+  "note": "GDELT 每日主動搜尋：掃描過去 24 小時全球新聞索引，先用主題代碼、再用各語言關鍵字篩選標題",
+  "base": "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/",
+  "hours": 24,
+  "per_lang": 60,
+  "per_domain": 4,
+  "themes": {
+   "epidemic": [
+    "TAX_DISEASE",
+    "HEALTH_PANDEMIC",
+    "DISEASE_OUTBREAK"
+   ],
+   "war": [
+    "ARMEDCONFLICT",
+    "CEASEFIRE",
+    "WB_2433",
+    "MIL_",
+    "MILITARY",
+    "SANCTIONS",
+    "BLOCKADE"
+   ]
   },
   "langs": {
-   "english": "en",
-   "chinese": "zh",
-   "japanese": "ja",
-   "korean": "ko",
-   "russian": "ru",
-   "ukrainian": "uk",
-   "arabic": "ar",
-   "french": "fr",
-   "spanish": "es",
-   "german": "de",
-   "portuguese": "pt"
+   "eng": "en",
+   "zho": "zh",
+   "jpn": "ja",
+   "kor": "ko",
+   "rus": "ru",
+   "ukr": "uk",
+   "ara": "ar",
+   "fra": "fr",
+   "spa": "es",
+   "deu": "de",
+   "por": "pt"
   }
  }
 }

@@ -19,7 +19,7 @@
 
 ## 運作方式
 
-- `scripts/update.py` 讀取 RSS、疾管署開放資料、WHO API，並用 GDELT 搜尋各語言新聞。
+- `scripts/update.py` 讀取 RSS、疾管署開放資料、WHO API，並掃描 GDELT 過去 24 小時的多語新聞索引。
 - RSS 會遵守網站的 robots.txt；疾管署開放資料、WHO 與 GDELT 是公開提供程式介接的介面。
 - 只保存標題、連結、來源與時間，不保存內文。消息保留 14 天。
 - 國家與主題標籤靠關鍵字判斷，會有誤判與遺漏。
