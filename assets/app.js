@@ -145,12 +145,17 @@ async function home(){
 let ask=null;const btn=$("#a2hs"),dlg=$("#howto");
 const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
 if(btn){
-  if(standalone)btn.hidden=true;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
   addEventListener("appinstalled",()=>btn.hidden=true);
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   const ua=navigator.userAgent,android=/Android/.test(ua),inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-  btn.onclick=()=>{
+  if(standalone)btn.textContent="立即更新";
+  btn.onclick=async()=>{
+    if(standalone){
+      if(!navigator.onLine){btn.textContent="目前離線，無法更新";setTimeout(()=>btn.textContent="立即更新",3000);return}
+      btn.textContent="更新中…";
+      try{await(await navigator.serviceWorker?.getRegistration())?.update();for(const k of await caches.keys())if(k.startsWith("radar-"))await caches.delete(k)}catch{}
+      location.replace(`${location.pathname}?t=${Date.now()}`);return}
     if(ask){const a=ask;ask=null;a.prompt();return}
     const steps=inApp?["你正在 LINE 或其他 App 的內建瀏覽器裡，這裡不能加到主畫面",`點右上角或右下角的選單，選「用${ios?" Safari ":"預設瀏覽器"}開啟」`,"開啟後再按一次「加到主畫面」"]
       :ios?["點瀏覽器的「分享」按鈕（方框加向上箭頭）","往下滑，點「加入主畫面」","點右上角「加入」"]
@@ -159,7 +164,7 @@ if(btn){
     $("ol",dlg).innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
     dlg.showModal()};
   $("button",dlg).onclick=()=>dlg.close()}
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // 底部目錄：點了跳到該段，捲動時標出目前位置
 const toc=$("#toc");
 if(toc){
@@ -173,17 +178,23 @@ if(toc){
 const show=()=>page==="home"?home():radar();
 
 // 從背景切回來時自動檢查：有新資料就換上，網站改版就重新載入
-let shown,code,last=Date.now(),busy=false;
-const text=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f);return r.text()};
-const files=()=>Promise.all([text("assets/app.js"),text("assets/style.css"),text(location.pathname)]).then(a=>a.join("\n")).catch(()=>null);
+let shown,last=Date.now(),busy=false;
+const verOf=h=>h.match(/name="radar-version" content="([^"]+)"/)?.[1],mine=$('meta[name="radar-version"]')?.content;
+// 直接向網站問目前版本，和正在執行的版本比較；網址加參數可避開手機暫存
+const live=()=>fetch(`${location.pathname}?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.text():"").then(verOf).catch(()=>null);
+const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
+async function upgrade(){
+  const v=await live();
+  if(!v||v===mine||store.get("tried")===v)return false; // 同一版只自動重載一次，避免無限重載
+  store.set("tried",v);location.replace(`${location.pathname}?v=${v}`);return true}
+if(/[?&][vt]=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
 const version=()=>Promise.all([opt("data/status.json"),opt("data/summaries.json")]).then(([a,b])=>a&&a.updated+(b?.updated||""));
 async function check(){
   if(busy||document.hidden)return;busy=true;last=Date.now();
   try{
     document.querySelectorAll("time").forEach(t=>t.textContent=when(t.dateTime));
-    const[s,c]=await Promise.all([version(),files()]);
-    if(c&&code&&c!==code){location.reload();return}
-    code=code||c;
+    if(await upgrade())return;
+    const s=await version();
     if(s&&s!==shown){await show();shown=s}
     else if(D)stamp();
   }finally{busy=false}}
@@ -193,4 +204,5 @@ document.addEventListener("visibilitychange",resume);
 addEventListener("pageshow",e=>{if(e.persisted)resume()});
 addEventListener("online",()=>check());
 setInterval(()=>{if(Date.now()-last>9e5)check()},6e4); // 一直開著時每 15 分鐘檢查
-Promise.all([version(),files(),show()]).then(([s,c])=>{shown=s;code=c});
+Promise.all([version(),show()]).then(([s])=>{shown=s});
+upgrade();
