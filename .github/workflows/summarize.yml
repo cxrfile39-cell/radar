@@ -5,6 +5,7 @@ on:
     types: [completed]
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -15,7 +16,7 @@ jobs:
   summarize:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 80
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -39,7 +40,8 @@ jobs:
           ls ~/llm/*.whl 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" pip wheel --no-deps -w ~/llm llama-cpp-python==0.3.38
           pip install -r requirements.txt opencc-python-reimplemented==0.1.7 ~/llm/*.whl
       - name: 產生摘要
-        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 12
+        id: sum
+        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 40 --limit 160
       - name: 儲存摘要
         run: |
           git config user.name "github-actions[bot]"
@@ -56,3 +58,8 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v5
+      - name: 還有剩就接著跑下一批
+        if: steps.sum.outputs.left > 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run summarize.yml --ref main --repo ${{ github.repository }}
