@@ -14,7 +14,7 @@ let L,D,TW,ST,MAP,SUM={},tags,sel="";
 
 function itemHTML(i){
   const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
-  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum"><small>${SUM[i.id][1]?"AI 摘要":"AI 譯自標題"}</small>${esc(SUM[i.id][0])}</p>`:""}
+  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum" lang="en"><small lang="zh-Hant">${SUM[i.id][1]?"AI 英文摘要":"AI 英譯標題"}</small>${esc(SUM[i.id][0])}</p>`:""}
   <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
 
 function stamp(){
@@ -117,7 +117,7 @@ async function radar(){
   const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json"),opt("data/summaries.json")]);
   const again=!!D;if(again&&!(n[0]&&n[1]&&n[4]))return; // 重新整理失敗就保留畫面上的資料
   const open=again?[...document.querySelectorAll("#focus details[open] b")].map(b=>b.textContent):[],y=scrollY;
-  [L,D,TW,ST,MAP]=n;SUM=n[5]?.v===4?n[5].items:SUM; // 版本不符的舊摘要不顯示
+  [L,D,TW,ST,MAP]=n;SUM=n[5]?.v===5?n[5].items:SUM; // 版本不符的舊摘要不顯示
 counts={};levels={};
   stamp();if(!D||!L||!MAP)return;
   tags=page==="war"?L.war:L.diseases;

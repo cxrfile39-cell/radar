@@ -1,4 +1,4 @@
-name: 外語新聞中文摘要
+name: 外語新聞英文摘要
 on:
   workflow_run:
     workflows: [每日更新與發布]
@@ -10,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: radar-summary
+  group: radar-summary-en
   cancel-in-progress: false
 jobs:
   summarize:
@@ -38,7 +38,7 @@ jobs:
           mkdir -p ~/llm
           [ -f ~/llm/$MODEL ] || { curl -fL --retry 3 -o ~/llm/part "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/$MODEL" && mv ~/llm/part ~/llm/$MODEL; }
           ls ~/llm/*.whl 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" pip wheel --no-deps -w ~/llm llama-cpp-python==0.3.38
-          pip install -r requirements.txt opencc-python-reimplemented==0.1.7 ~/llm/*.whl
+          pip install -r requirements.txt ~/llm/*.whl
       - name: 產生摘要
         id: sum
         run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 40 --limit 160
