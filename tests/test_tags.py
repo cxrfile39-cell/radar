@@ -46,6 +46,9 @@ def test_summary():
          ("Dow Jones supera los 50.200 puntos", "es", "The Dow Jones passes 50,200 points.", 1),
          ("トランプ大統領“輸出規制強化法案に署名成立させる”", "ja", "President Trump signed a bill tightening export controls.", 0),
          ("トランプ大統領“輸出規制強化法案に署名成立させる”", "ja", "President Trump says he will sign a bill tightening export controls.", 1),
+         ("MERS-Fälle in China: Droht eine Pandemie? Virologe Drosten ordnet ein", "de", "Virologist Drosten orders investigations into MERS cases in China.", 0),
+         ("독감 의사환자 유행 기준 3.8배", "ko", "The flu outbreak criteria have risen 3.8 times.", 0),
+         ("독감 의사환자 유행 기준 3.8배", "ko", "Suspected flu cases are at 3.8 times the epidemic threshold.", 1),
          ("وفاة 111 طفلا بالحصبة في اليمن", "ar", "Measles kills 111 children in Yemen.", 1),
          ("Vacunan a 6,6 millones de niños contra la polio en Sudán", "es", "Sudan vaccinates 6.6 million children against polio.", 1)]
     for t, l, o, ok in T:

@@ -54,6 +54,14 @@ def facts(out, title, src, lang, countries, tags):
     if re.search(r"させる|する方針|する見通し|할 것|키로|할 예정", title) and not re.search(
             r"\b(will|would|plans?|planned|intends?|expected|set to|vows?|may|could|might|to sign|considering|preparing|aims?)\b", out, re.I):
         return "a planned action is written as already done"
+    if re.search(r"서명[\"”']", title) and not re.search(r"\b(will|would|plans?|vows?|to sign)\b", out):
+        return "the signing is planned, not already done"
+    if re.search(r"기준 ?[\d.]+배", title) and "threshold" not in out:
+        return "it is N times the epidemic threshold; the threshold itself did not rise"
+    if re.search(r"\bordnet\b.*\bein\b", title) and re.search(r"\border", out):
+        return "'ordnet ein' means puts into context, not orders"
+    if re.search(r"\bWHO\b|World Health", out) and not re.search(r"WHO|\bOMS\b|ВОЗ|ВООЗ|세계보건기구|世界保健機関|الصحة العالمية|Weltgesundheit|Mundial d[ea] (?:la )?S", src):
+        return "the text does not mention the WHO"
     if re.search(r"\b(extend|prolong)\w*[^,.;]{0,25}trade war", out, re.I):
         return "it is the truce that was extended, not the trade war"
     return ""
@@ -61,10 +69,12 @@ def facts(out, title, src, lang, countries, tags):
 
 def check(out, src, lang="", countries=(), tags=(), title=""):
     """沒問題回傳空字串，否則回傳原因。寧可沒有摘要，也不要錯的摘要。"""
-    if not 20 <= len(out) <= 360 or len(out.split()) < 4 or "\n" in out:
+    if not 20 <= len(out) <= 300 or len(out.split()) < 4 or "\n" in out or out.endswith(("...", "…")):
         return "wrong length or format"
     if re.search(r"[\u0370-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]", out):
         return "it contains non-English text"
+    if re.search(r"\bthe (?:lead|headline)\b|\bunrelated\b", out, re.I):
+        return "do not talk about the headline or lead"
     nums = digits(src)
     core = {n.rstrip("0") for n in nums} | {str(unicodedata.digit(c)) for c in src if c.isdigit() and unicodedata.digit(c, None) is not None}
     scaled = r"(\d[\d.,]*)\s*(?:thousand|million|billion|trillion)"
