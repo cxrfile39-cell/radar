@@ -142,7 +142,7 @@ def allowed(url):
     if host not in _robots:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            r = S.get(host + "/robots.txt", timeout=15)
+            r = S.get(host + "/robots.txt", timeout=(8, 10))
             rp.parse(r.text.splitlines() if r.ok and "<html" not in r.text[:500].lower() else [])
         except requests.RequestException:
             rp.parse([])
@@ -150,11 +150,18 @@ def allowed(url):
     return _robots[host].can_fetch(UA, url)
 
 
-def get(url, tries=2, **kw):
+def get(url, tries=2, limit=60, **kw):
     for i in range(tries):
         try:
-            r = S.get(url, timeout=(15, 90), **kw)
+            r = S.get(url, timeout=(10, 30), stream=True, **kw)
             r.raise_for_status()
+            end, buf = time.monotonic() + limit, []
+            for c in r.iter_content(1 << 16):  # 限制總下載時間，避免極慢的網站卡住整次更新
+                buf.append(c)
+                if time.monotonic() > end:
+                    r.close()
+                    raise requests.Timeout()
+            r._content = b"".join(buf)
             return r
         except requests.RequestException as e:
             code = getattr(e.response, "status_code", 0) or 0
@@ -214,7 +221,7 @@ def col(row, *names):
 def read_source(src):
     if not src.get("opendata") and not allowed(src["url"]):
         raise PermissionError("網站的 robots.txt 不允許自動抓取")
-    r = get(src["url"])
+    r = get(src["url"], limit=240 if src.get("opendata") else 60)
     kind = src.get("type", "rss")
     if kind == "who_don":
         return [item(src, v.get("OverrideTitle") if v.get("UseOverrideTitle") else v["Title"],
@@ -282,16 +289,23 @@ def reason(e):
 def search_gdelt():
     """用 GDELT 每日主動搜尋各語言新聞。它限制約 5 秒一次查詢。"""
     g, stats, res = CFG["gdelt"], [], {"epidemic": [], "war": []}
-    for name, lang in g["langs"].items():
+    end = time.monotonic() + 600  # 最多花 10 分鐘，超過就留到明天
+    # 每天輪替起始語言，時間不夠時不會總是漏掉同一批
+    langs = list(g["langs"].items())
+    k = NOW.toordinal() % len(langs)
+    for name, lang in langs[k:] + langs[:k]:
         st = {"id": "gdelt_" + lang, "name": "全球新聞搜尋（GDELT）", "lang": lang, "kind": "search", "radar": ["epidemic", "war"],
               "home": "https://www.gdeltproject.org", "ok": False, "read": 0, "kept": 0}
         errs = []
         for radar, q in g["queries"].items():
             js = None
-            for wait in (6, 20, 40):
+            for wait in (6, 15, 30):
+                if time.monotonic() + wait > end:
+                    errs.append("本次搜尋時間用完")
+                    break
                 time.sleep(wait)
                 try:
-                    r = S.get(g["endpoint"], timeout=60, params={"query": f"{q} sourcelang:{name}", "mode": "artlist",
+                    r = S.get(g["endpoint"], timeout=(10, 30), params={"query": f"{q} sourcelang:{name}", "mode": "artlist",
                               "format": "json", "maxrecords": 100, "timespan": "36h", "sort": "hybridrel"})
                     if r.status_code == 429:
                         errs.append("查詢過於頻繁")
@@ -416,7 +430,7 @@ def level_of(s):
 
 
 def advisories():
-    r = get("https://www.cdc.gov.tw/CountryEpidLevel/ExportCSV?type=0&fileName=TCDCTravelAlertAll.csv")
+    r = get("https://www.cdc.gov.tw/CountryEpidLevel/ExportCSV?type=0&fileName=TCDCTravelAlertAll.csv", limit=240)
     latest = {}
     rs = rows(r.content.decode("utf-8-sig", "replace"))
     for x in rs:
@@ -437,7 +451,7 @@ def advisories():
 
 
 def dengue():
-    r = get("https://od.cdc.gov.tw/eic/Dengue_Daily_last12m.csv")
+    r = get("https://od.cdc.gov.tw/eic/Dengue_Daily_last12m.csv", limit=240)
     wk, src, area, last = defaultdict(lambda: [0, 0]), Counter(), Counter(), None
     month = (NOW - timedelta(days=30)).astimezone(TPE).date()
     for x in rows(r.content.decode("utf-8-sig", "replace")):
@@ -461,7 +475,7 @@ def dengue():
 
 
 def weekly(url, num, den=None):
-    r = get(url)
+    r = get(url, limit=240)
     a, b = Counter(), Counter()
     for x in rows(r.content.decode("utf-8-sig", "replace")):
         try:

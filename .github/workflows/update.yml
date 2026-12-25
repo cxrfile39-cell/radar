@@ -12,11 +12,11 @@ permissions:
   id-token: write
 concurrency:
   group: radar
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -28,7 +28,7 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q tests
       - name: 抓取並整合各語言來源
-        run: python scripts/update.py
+        run: python -u scripts/update.py
       - name: 儲存資料
         run: |
           git config user.name "github-actions[bot]"
