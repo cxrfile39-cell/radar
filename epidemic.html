@@ -10,14 +10,15 @@
 <div class="mapbox"><div id="map" data-v="全球"></div></div>
 <div class="wrap"><div class="mapbar"><div class="chips" id="views"></div><div class="key"><span><i style="background:var(--l1)"></i>第 1 級注意</span><span><i style="background:var(--l2)"></i>第 2 級警示</span><span><i style="background:var(--l3)"></i>第 3 級警告</span></div></div>
 <main class="two">
-<section><h2>今日焦點</h2><p class="sub">近 3 天同一國家、同一疾病的多語報導合併。依來源數排序，官方通報加權，不代表嚴重程度。</p><div id="focus"></div></section>
+<section id="focusbox"><h2>今日焦點</h2><p class="sub">近 3 天同一國家、同一疾病的多語報導合併。依來源數排序，官方通報加權，不代表嚴重程度。</p><div id="focus"></div></section>
 <section id="lookup"><h2>旅遊史速查</h2><p class="sub">問診 TOCC 時選病人去過的國家，查看疾管署旅遊疫情建議和近 14 天消息。地圖顏色是該國目前最高等級。</p><div class="look"><select id="country" aria-label="選擇國家或地區"></select><div id="dossier"></div></div></section>
-<section class="wide"><h2>台灣監測數據</h2><p class="sub">疾管署開放資料，每次更新重新下載。</p><div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div><div class="chart" id="c3"></div></div></section>
+<section class="wide" id="taiwan"><h2>台灣監測數據</h2><p class="sub">疾管署開放資料，每次更新重新下載。</p><div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div><div class="chart" id="c3"></div></div></section>
 <section class="wide"><h2>臨床提醒</h2><p class="sub">TOCC：旅遊史（Travel）、職業別（Occupation）、接觸史（Contact）、群聚（Cluster）。通報條件與時限會修訂，請以疾管署現行版本為準。</p><div class="links"><a href="https://www.cdc.gov.tw" target="_blank" rel="noopener noreferrer">病例定義及檢體送驗：疾管署首頁選「傳染病與防疫專題」</a><a href="https://www.cdc.gov.tw" target="_blank" rel="noopener noreferrer">國際旅遊處方箋（疫苗與預防用藥）：疾管署首頁選「國際旅遊與健康」</a><a href="https://nidss.cdc.gov.tw" target="_blank" rel="noopener noreferrer">傳染病統計資料查詢系統（NIDSS）</a><a href="tel:1922">防疫專線 1922</a></div></section>
 <section class="wide" id="news"><h2>全部消息</h2><p class="sub" id="count"></p><div class="chips" id="secs"></div>
 <div class="tools"><input type="search" id="fq" placeholder="搜尋標題、國家或來源" aria-label="搜尋"><select id="ftag" aria-label="主題"></select><select id="flang" aria-label="語言"></select><select id="fkind" aria-label="來源類型"></select></div>
 <ul id="list"></ul><button class="more" id="more" hidden>再看 25 則</button></section>
 <section class="wide" id="sources"><h2>來源狀態</h2><p class="sub">失敗的來源會列在最前面，不會用舊資料冒充新資料。</p><div id="srcs"></div></section></main></div>
+<nav class="toc" id="toc" aria-label="目錄"><button data-to="map">地圖</button><button data-to="focusbox">焦點</button><button data-to="lookup">旅遊史</button><button data-to="taiwan">台灣</button><button data-to="news">消息</button><button data-to="sources">來源</button></nav>
 <footer><div class="wrap"><p>標題保留原文。標籤由關鍵字自動判斷，部分外語新聞的英文摘要由 AI 根據標題與導言產生，兩者都可能有誤，請以原文為準。</p><p><a href="https://github.com/cxrfile39-cell/radar">GitHub 原始碼與來源清單</a></p></div></footer>
 <dialog id="howto"><h2>加到主畫面</h2><ol></ol><button class="a2hs">知道了</button></dialog>
 <script src="assets/app.js"></script></body></html>

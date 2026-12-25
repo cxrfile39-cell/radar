@@ -51,9 +51,12 @@ function pick(c,scroll){
   box.innerHTML=h;const al=$("#all");if(al)al.onclick=()=>{F.country=c;list(true);$("#news").scrollIntoView()};
   if(scroll)$("#lookup").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 
+let allFocus=false;
 function focusList(){
   const by=Object.fromEntries(D.items.map(i=>[i.id,i]));
-  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}${f.state?`，${f.state} 則國營媒體`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
+  const few=allFocus?D.focus:D.focus.slice(0,5);
+  $("#focus").innerHTML=few.length?few.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}${f.state?`，${f.state} 則國營媒體`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`;
+  if(D.focus.length>few.length){$("#focus").insertAdjacentHTML("beforeend",`<button class="more">再看 ${D.focus.length-few.length} 個焦點</button>`);$("#focus>.more").onclick=()=>{const o=[...document.querySelectorAll("#focus details")].map(d=>d.open);allFocus=true;focusList();document.querySelectorAll("#focus details").forEach((d,i)=>d.open=!!o[i])}}}
 
 const F={q:"",tag:"",lang:"",kind:"",sec:"",country:"",n:25};
 function list(reset){
@@ -111,7 +114,8 @@ function taiwan(){
 
 function sources(){
   const s=(ST?.sources||[]).filter(x=>x.radar.includes(page)).sort((a,b)=>a.ok-b.ok);
-  $("#srcs").innerHTML=`<table><tr><th>來源</th><th>語言</th><th>本次結果</th></tr>${s.map(x=>`<tr><td><a href="${url(x.home)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></td><td>${LANG[x.lang]||""}</td><td>${x.ok?`讀到 ${x.read}，採用 ${x.kept}`:`<span class="bad">失敗：${esc(x.error)}</span>${x.last_ok?`<br>上次成功 ${day(x.last_ok)}`:""}`}</td></tr>`).join("")}</table>`}
+  const was=$("#srcs details")?.open,tb=v=>`<table><tr><th>來源</th><th>語言</th><th>本次結果</th></tr>${v.map(x=>`<tr><td><a href="${url(x.home)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></td><td>${LANG[x.lang]||""}</td><td>${x.ok?`讀到 ${x.read}，採用 ${x.kept}`:`<span class="bad">失敗：${esc(x.error)}</span>${x.last_ok?`<br>上次成功 ${day(x.last_ok)}`:""}`}</td></tr>`).join("")}</table>`,bad=s.filter(x=>!x.ok),ok=s.filter(x=>x.ok);
+  $("#srcs").innerHTML=`${bad.length?tb(bad):""}<details class="f"${was?" open":""}><summary><b>成功的 ${ok.length} 個來源</b></summary>${tb(ok)}</details>`}
 
 async function radar(){
   const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json"),opt("data/summaries.json")]);
@@ -156,6 +160,16 @@ if(btn){
     dlg.showModal()};
   $("button",dlg).onclick=()=>dlg.close()}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// 底部目錄：點了跳到該段，捲動時標出目前位置
+const toc=$("#toc");
+if(toc){
+  const bs=[...toc.children],secs=bs.map(b=>document.getElementById(b.dataset.to));
+  const mark=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let k=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<=100)k=i});if(end)k=bs.length-1;
+    bs.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))};
+  toc.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.to==="map")scrollTo(0,0);else document.getElementById(b.dataset.to).scrollIntoView();mark()};
+  let raf=0;addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;mark()})},{passive:true});mark()}
+
 const show=()=>page==="home"?home():radar();
 
 // 從背景切回來時自動檢查：有新資料就換上，網站改版就重新載入

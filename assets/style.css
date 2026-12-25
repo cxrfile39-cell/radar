@@ -71,3 +71,9 @@ dialog ol{padding-left:1.3em;margin:12px 0 18px}dialog li{margin:6px 0}
 @media(prefers-reduced-motion:no-preference){.chip,.shape{transition:fill .15s,background .15s}}
 .top-btn{margin-top:10px;padding:8px 16px}.top-btn[hidden]{display:none}
 .sum{margin-top:4px;font-size:15px;line-height:1.55}.sum small{display:inline-block;margin-right:8px;vertical-align:1px;color:var(--ink2);font-size:12px;border:1px solid var(--line);border-radius:3px;padding:0 5px;line-height:1.5;white-space:nowrap}
+main>section{scroll-margin-top:14px}
+.toc{position:fixed;z-index:5;inset:auto 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--card);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.toc button{flex:1;max-width:130px;min-height:50px;padding:0 2px;border:0;border-top:3px solid transparent;background:none;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.toc button[aria-current]{color:var(--accent);border-top-color:var(--accent);font-weight:700}
+body:has(.toc){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+#srcs td:nth-child(2),#srcs th:nth-child(2){white-space:nowrap}
