@@ -117,7 +117,8 @@ async function radar(){
   const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json"),opt("data/summaries.json")]);
   const again=!!D;if(again&&!(n[0]&&n[1]&&n[4]))return; // 重新整理失敗就保留畫面上的資料
   const open=again?[...document.querySelectorAll("#focus details[open] b")].map(b=>b.textContent):[],y=scrollY;
-  [L,D,TW,ST,MAP]=n;SUM=n[5]?.items||SUM;counts={};levels={};
+  [L,D,TW,ST,MAP]=n;SUM=n[5]?.v===4?n[5].items:SUM; // 版本不符的舊摘要不顯示
+counts={};levels={};
   stamp();if(!D||!L||!MAP)return;
   tags=page==="war"?L.war:L.diseases;
   const since=Date.now()-6048e5;D.items.forEach(i=>{if(Date.parse(i.date)>since)i.countries.forEach(c=>counts[c]=(counts[c]||0)+1)});

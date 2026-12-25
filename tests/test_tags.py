@@ -38,7 +38,7 @@ def test_summary_check():
     import summarize as z
     ok = [("葉門麻疹造成 111 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا بالحصبة في اليمن", "ar"),
           ("巴西累計 3379 例 M痘病例，當局呼籲接種疫苗", "Brasil com 3.379 casos de Mpox", "pt"),
-          ("葉門麻疹感染人數超過 1.9 萬人，疫情持續升溫", "اليمن 19 ألفا", "ar")]
+          ("葉門麻疹感染人數超過 1.9 萬人，疫情持續升溫", "الحصبة في اليمن 19 ألفا", "ar")]
     bad = [("葉門麻疹造成 211 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا في اليمن", "ar"), ("Ebola outbreak ends in Kenya", "Ebola", "es"),
            ("道瓊指數超越5萬2千點，投資人情緒樂觀", "Dow Jones supera los 50.200 puntos", "es"),
            ("川普聲稱美國將 soon 得到新的戰機與裝備", "Трамп: США вскоре получат", "ru"),
@@ -47,3 +47,18 @@ def test_summary_check():
         assert not z.check(o, s, l), (o, z.check(o, s, l))
     for o, s, l in bad:
         assert z.check(o, s, l), o
+
+
+def test_summary_facts():
+    import summarize as z
+    T = [("질병청, 메르스 발생 중국 신장 중점검역지역 지정", "ko", "疾病管理單位將中國新疆列為梅毒疫情重點監測地區。", 0),
+         ("질병청, 메르스 발생 중국 신장 중점검역지역 지정", "ko", "韓國因 MERS 疫情將中國新疆列為重點檢疫地區。", 1),
+         ("EUA e China prorrogam trégua comercial", "pt", "歐盟與中國將貿易休戰期延長。", 0),
+         ("EUA e China prorrogam trégua comercial", "pt", "中美延長貿易休戰。", 1),
+         ("Cerca de 95% dos idosos estão com vacina da covid atrasada", "pt", "近九成長者的新冠疫苗接種延後。", 0),
+         ("トランプ大統領“輸出規制強化法案に署名成立させる”", "ja", "川普總統簽署法案強化輸出管制。", 0),
+         ("トランプ大統領“輸出規制強化法案に署名成立させる”", "ja", "川普總統表示將簽署法案強化輸出管制。", 1)]
+    for t, l, o, ok in T:
+        why = z.facts(o, t, t + (" 한국" if "韓國" in o else ""), l, [], [])
+        assert (not why) == bool(ok), (o, why)
+    assert z.tidy("對日制裁與軍事干預，國會通過", lambda c: "X") == "對日制裁與軍事干預，國會通過"
