@@ -1,0 +1,25 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+import update as u
+
+C = [("日本腦炎病例增加", "zh", []), ("尼日利亞霍亂", "zh", ["NG"]), ("美軍空襲伊朗", "zh", ["US", "IR"]), ("印度洋演習", "zh", []),
+     ("Guinea-Bissau reports cholera", "en", ["GW"]), ("Heavy rain in Indiana", "en", []), ("tell us more", "en", []),
+     ("US strikes Iran", "en", ["US", "IR"]), ("Удары по Украине", "ru", ["UA"]), ("Росія атакувала Київ", "uk", ["RU", "UA"]),
+     ("غارات إسرائيلية على غزة", "ar", ["IL", "PS"]), ("북한 미사일 발사", "ko", ["KP"]), ("인도주의 지원", "ko", []),
+     ("цены на газ", "ru", []), ("北朝鮮がミサイル発射", "ja", ["KP"]), ("Guerre en Ukraine", "fr", ["UA"]),
+     ("Nipah virus infection-India", "en", ["IN"]), ("Mpox clade Ia-Germany", "en", ["DE"]), ("南スーダンで戦闘", "ja", ["SS"])]
+D = [("鳥インフルエンザ 確認", "ja", ["avian"]), ("Masern in Berlin", "de", ["measles"]), ("H5N1 bird flu", "en", ["avian"]),
+     ("вспышка холеры", "ru", ["cholera"]), ("Middle East respiratory syndrome (MERS) - China", "en", ["mers"])]
+W = [("heart attack study", "en", []), ("trade war", "en", []), ("ロシア軍がミサイル攻撃", "ja", ["missile", "strike"]),
+     ("共機擾台", "zh", ["drill"]), ("Drohnenangriff auf Kiew", "de", ["missile"])]
+
+
+def test_all():
+    for f, rows in ((u.tag_country, C), (u.tag_disease, D), (u.tag_war, W)):
+        for t, l, want in rows:
+            assert f(t, l) == want, (t, f(t, l), want)
+
+
+def test_level():
+    assert [u.level_of(x) for x in ("第一級:注意(Watch)", "第二級:警示(Alert)", "第三級:警告(Warning)", "")] == [1, 2, 3, 0]

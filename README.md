@@ -1,0 +1,32 @@
+# 雷達：疫情雷達＋戰情雷達
+
+每天台灣時間早上約 6:17，GitHub Actions 自動讀取並搜尋 11 種語言的來源，分類、整合後更新網站。不需要伺服器或 API 金鑰。
+
+網站：https://cxrfile39-cell.github.io/radar/
+
+## 首次啟用
+
+到 repo 的 **Settings → Pages**，把 **Source** 設為 **GitHub Actions**。之後到 **Actions → 每日更新與發布 → Run workflow** 可隨時手動更新。
+
+## 修改
+
+| 想改什麼 | 檔案 |
+|---|---|
+| 新增或移除來源、搜尋語言 | `config/sources.json` |
+| 疾病與戰情議題的各語言關鍵字 | `config/topics.json` |
+| 國家名稱與別名 | `config/countries.json` |
+| 更新時間（UTC） | `.github/workflows/update.yml` 的 `cron` |
+
+## 運作方式
+
+- `scripts/update.py` 讀取 RSS、疾管署開放資料、WHO API，並用 GDELT 搜尋各語言新聞。
+- RSS 會遵守網站的 robots.txt；疾管署開放資料、WHO 與 GDELT 是公開提供程式介接的介面。
+- 只保存標題、連結、來源與時間，不保存內文。消息保留 14 天。
+- 國家與主題標籤靠關鍵字判斷，會有誤判與遺漏。
+- 單一來源失敗時其他來源照常更新，並在網頁「來源狀態」列出原因。
+
+## 資料限制
+
+「今日焦點」與戰情地圖反映報導量，不代表疫情嚴重度或戰況強度。本站不是醫療或安全建議，請以各主管機關的現行公告為準。
+
+疾管署資料依「政府資料開放授權條款第 1 版」使用；各新聞標題的權利屬原媒體。

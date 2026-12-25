@@ -1,0 +1,145 @@
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),page=document.body.dataset.page;
+const LANG={zh:"中文",en:"英文",ja:"日文",ko:"韓文",ru:"俄文",uk:"烏克蘭文",ar:"阿拉伯文",fr:"法文",es:"西班牙文",de:"德文",pt:"葡萄牙文"};
+const KIND={official:"政府機關",intl:"國際組織",public:"公共媒體",media:"媒體",state:"國營媒體",search:"新聞搜尋"};
+const SEC={conflict:"全球衝突",indopac:"台海與印太",impact:"民生衝擊"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https?:\/\//.test(u||"")?esc(u):"#";
+const get=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f);return r.json()};
+const opt=f=>get(f).catch(()=>null);
+const when=d=>{const h=(Date.now()-new Date(d))/36e5;return h<1?"剛剛":h<24?`${Math.floor(h)} 小時前`:`${Math.floor(h/24)} 天前`};
+const day=d=>new Date(d).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+const ymd=d=>new Date(d).toLocaleDateString("zh-TW",{timeZone:"Asia/Taipei"});
+let L,D,TW,ST,MAP,tags,sel="";
+
+function itemHTML(i){
+  const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
+  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>
+  <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
+
+function stamp(){
+  if(!D){$("#stamp").textContent="尚無資料，第一次自動更新完成後就會顯示。";return}
+  const s=(ST?.sources||[]).filter(x=>x.radar.includes(page)),ok=s.filter(x=>x.ok).length;
+  const old=Date.now()-Date.parse(D.updated)>1296e5;
+  $("#stamp").innerHTML=`${day(D.updated)} 更新，${s.length} 個來源中 ${ok} 個成功。<a href="#sources">查看來源狀態</a>${old?'<br><span class="bad">資料已超過 36 小時沒有更新，請留意時效。</span>':""}`}
+
+const VIEW={"全球":[0,0,960,470],"亞太":[640,95,300,235],"中東歐洲":[430,35,240,188],"非洲":[400,150,260,204],"美洲":[90,40,360,400]};
+let counts={},levels={};
+function drawMap(v="全球"){
+  const b=VIEW[v],k=b[2]/960,narrow=innerWidth<600&&v==="全球"?1.7:1;
+  const shapes=MAP.shapes.map(s=>`<path class="shape v${page==="epidemic"&&levels[s.c]||0}${s.c&&s.c===sel?" sel":""}" data-c="${s.c}" d="${s.d}"><title>${esc(L.countries[s.c]||"")}</title></path>`).join("");
+  const mx=Math.max(1,...Object.values(counts));
+  // 疫情地圖：小島國畫不出形狀，補一個點；戰情地圖：點面積代表報導數
+  const have=new Set(MAP.shapes.map(s=>s.c));
+  const dots=(page==="war"?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>[c,Math.max(3.5,Math.sqrt(n/mx)*26)*Math.sqrt(k)*(narrow>1?1.25:1),""])
+    :Object.entries(levels).filter(([c])=>!have.has(c)).map(([c,l])=>[c,3.2*k*narrow+1,"v"+l]))
+    .filter(([c])=>MAP.pts[c]).map(([c,r,cl])=>`<circle class="${cl?"shape "+cl:"dot"}${c===sel?" sel":""}" data-c="${c}" cx="${MAP.pts[c][0]}" cy="${MAP.pts[c][1]}" r="${r.toFixed(1)}"><title>${esc(L.countries[c])}${counts[c]?"："+counts[c]+" 則":""}</title></circle>`).join("");
+  $("#map").innerHTML=`<svg viewBox="${b.join(" ")}" role="img" aria-label="${page==="war"?"近 7 天各國衝突報導數量地圖":"疾管署旅遊疫情建議等級地圖"}，也可用下方選單選擇國家">${shapes}${dots}</svg>`;
+  $("#map").dataset.v=v;
+  $("#views").innerHTML=Object.keys(VIEW).map(n=>`<button class="chip" aria-pressed="${n===v}" data-v="${n}">${n}</button>`).join("")}
+
+function pick(c,scroll){
+  sel=c;$("#country").value=c;drawMap($("#map").dataset.v);
+  const box=$("#dossier");if(!c){box.innerHTML=`<p class="empty">在地圖點一個國家，或從選單選擇。</p>`;return}
+  let h="";
+  if(page==="epidemic"){
+    const a=(TW?.advisories?.data||[]).filter(x=>x.country===c).sort((a,b)=>b.level-a.level);
+    h+=!TW?.advisories?`<p class="empty">旅遊疫情等級暫時讀不到，請直接查詢疾管署。</p>`:a.length?a.map(x=>`<div class="adv"><span class="lv v${x.level}">第 ${x.level} 級</span><span>${esc(x.disease)}${x.detail?`（${esc(x.detail)}）`:""}</span><small>${ymd(x.date)} 發布</small></div>`).join(""):`<p class="empty">目前沒有查到疾管署旅遊疫情建議。這不代表沒有風險。</p>`}
+  const m=D.items.filter(i=>i.countries.includes(c));
+  h+=m.length?`<ul>${m.slice(0,8).map(itemHTML).join("")}</ul>${m.length>8?`<button class="more" id="all">在下方列出全部 ${m.length} 則</button>`:""}`:`<p class="empty">近 14 天沒有${esc(L.countries[c])}的相關消息。</p>`;
+  box.innerHTML=h;const al=$("#all");if(al)al.onclick=()=>{F.country=c;list(true);$("#news").scrollIntoView()};
+  if(scroll)$("#lookup").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+
+function focusList(){
+  const by=Object.fromEntries(D.items.map(i=>[i.id,i]));
+  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc(L.countries[f.country])}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
+
+const F={q:"",tag:"",lang:"",kind:"",sec:"",country:"",n:25};
+function list(reset){
+  if(reset)F.n=25;
+  const q=F.q.trim().toLowerCase();
+  const hit=D.items.filter(i=>(!F.tag||i.tags.includes(F.tag))&&(!F.lang||i.lang===F.lang)&&(!F.country||i.countries.includes(F.country))
+    &&(!F.kind||(F.kind==="off"?["official","intl"].includes(i.kind):!["official","intl"].includes(i.kind)))
+    &&(!F.sec||(page==="war"?i.sections.includes(F.sec):F.sec==="tw"?i.countries.includes("TW"):!i.countries.includes("TW")))
+    &&(!q||(i.title+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()).toLowerCase().includes(q)));
+  $("#count").innerHTML=`${hit.length} 則${F.country?`，只看${esc(L.countries[F.country])} <button class="chip" id="clr">取消</button>`:""}`;
+  const x=$("#clr");if(x)x.onclick=()=>{F.country="";list(true)};
+  $("#list").innerHTML=hit.length?hit.slice(0,F.n).map(itemHTML).join(""):`<li class="empty">沒有符合的消息，請放寬篩選條件。</li>`;
+  $("#more").hidden=hit.length<=F.n}
+function filters(){
+  const cnt=k=>{const o={};D.items.forEach(i=>[].concat(i[k]).forEach(v=>o[v]=(o[v]||0)+1));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const o=(n,v,l)=>`<option value="${v}">${esc(l)}${n?`（${n}）`:""}</option>`;
+  $("#ftag").innerHTML=o(0,"",page==="war"?"所有議題":"所有疾病")+cnt("tags").map(([t,n])=>o(n,t,tags[t])).join("");
+  $("#flang").innerHTML=o(0,"","所有語言")+cnt("lang").map(([t,n])=>o(n,t,LANG[t])).join("");
+  $("#fkind").innerHTML=o(0,"","官方與媒體")+o(0,"off","只看官方")+o(0,"med","只看媒體");
+  for(const[k,id]of[["tag","ftag"],["lang","flang"],["kind","fkind"]])$("#"+id).onchange=e=>{F[k]=e.target.value;list(true)};
+  let t;$("#fq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value;list(true)},150)};
+  const secs=page==="war"?{"":"全部",...SEC}:{"":"全部",tw:"台灣",intl:"國際"};
+  const draw=()=>$("#secs").innerHTML=Object.entries(secs).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${F.sec===k}">${v}</button>`).join("");
+  draw();$("#secs").onclick=e=>{const b=e.target.closest("button");if(b){F.sec=b.dataset.s;draw();list(true)}};
+  $("#more").onclick=()=>{F.n+=25;list()}}
+
+function chart(id,title,desc,pack,series,unit,bars){
+  const el=$("#"+id);
+  if(!pack){el.innerHTML=`<h3>${title}</h3><p class="empty">這份資料目前讀不到，下次更新會再試。</p>`;return}
+  const x=pack.data.weeks,W=340,H=150,l=34,b=20,n=x.length,tot=x.map((_,i)=>bars?series.reduce((a,s)=>a+s.v[i],0):series[0].v[i]);
+  const raw=Math.max(...tot)||1,p=10**Math.floor(Math.log10(raw)),mx=[1,1.5,2,3,4,5,8,10].map(m=>m*p).find(m=>m>=raw);
+  const X=i=>l+(W-l)*(i+.5)/n,Y=v=>H-b-(H-b-6)*v/mx,fmt=v=>v.toLocaleString("zh-TW",{maximumFractionDigits:2});
+  const w=(W-l)/n,g=[0,mx/2,mx].map(v=>`<line class="grid" x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-5}" y="${Y(v)+4}" text-anchor="end">${mx>=10000?fmt(v/10000)+"萬":fmt(v)}</text>`).join("");
+  let m="";
+  if(bars)x.forEach((_,i)=>{let a=0;series.forEach((s,j)=>{if(s.v[i]){const y=Y(a+s.v[i]),h=Y(a)-y;m+=`<rect x="${(X(i)-w/2+.7).toFixed(1)}" width="${(w-1.4).toFixed(1)}" y="${y.toFixed(1)}" height="${Math.max(.8,h-(j?1:0)).toFixed(1)}" fill="var(--s${j+1})"/>`}a+=s.v[i]})});
+  else m=`<path class="ln" d="${series[0].v.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}"/>`;
+  const lab=[0,Math.floor(n/2),n-1].map((i,k)=>`<text x="${k==2?W:X(i)}" y="${H-4}" text-anchor="${["start","middle","end"][k]}">${esc(x[i].replace(/^(\d{4})-(\d\d)$/,"$1 第$2週"))}</text>`).join("");
+  const read=i=>`${x[i].replace(/^(\d{4})-(\d\d)$/,"$1 年第 $2 週")}　${series.map(s=>(s.n?s.n+" ":"")+fmt(s.v[i])+unit).join("，")}`;
+  el.innerHTML=`<h3>${title}</h3><p>${desc}</p>${series.length>1?`<div class="key" style="font-size:13px;margin-top:6px">${series.map((s,j)=>`<span><i style="background:var(--s${j+1});border:0"></i>${s.n}</span>`).join("")}</div>`:""}
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${g}${m}${lab}<line class="cur" y1="6" y2="${H-b}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/><rect x="${l}" y="0" width="${W-l}" height="${H-b}" fill="transparent"/></svg>
+  <div class="tip">${read(n-1)}</div><details><summary>看數字表格</summary><div class="scroll"><table>${x.map((k,i)=>`<tr><td>${k}</td>${series.map(s=>`<td>${fmt(s.v[i])}</td>`).join("")}</tr>`).reverse().join("")}</table></div></details>`;
+  const svg=$("svg",el),cur=$(".cur",el),mv=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor(((e.clientX-r.left)/r.width*W-l)/w)));cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("visibility","visible");$(".tip",el).textContent=read(i)};
+  svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=()=>{cur.setAttribute("visibility","hidden");$(".tip",el).textContent=read(n-1)}}
+
+function taiwan(){
+  const u=k=>TW?.[k]?`資料抓取於 ${ymd(TW[k].updated)}`:"";
+  const d=TW?.dengue,cz=v=>v.map(([n,c])=>`${esc(n)} ${c} 例`).join("、");
+  chart("c1","登革熱確定病例",`每週病例數，依發病日。最近幾週會因通報延遲而偏低。${u("dengue")}`,d,d&&[{n:"本土",v:d.data.local},{n:"境外移入",v:d.data.imported}],"例",true);
+  if(d?.data.from.length||d?.data.areas.length)$("#c1").insertAdjacentHTML("beforeend",`<p>近 30 天${d.data.from.length?"境外感染地："+cz(d.data.from):""}${d.data.areas.length?`${d.data.from.length?"；":""}本土居住地：${cz(d.data.areas)}`:""}</p>`);
+  chart("c2","類流感就診占比",`門急診與住院健保就診人次中，類流感占的比例。${u("ili")}`,TW?.ili,TW?.ili&&[{v:TW.ili.data.values}],"%");
+  chart("c3","腸病毒急診就診",`全國每週急診就診人次。${u("ev")}`,TW?.ev,TW?.ev&&[{v:TW.ev.data.values}]," 人次")}
+
+function sources(){
+  const s=(ST?.sources||[]).filter(x=>x.radar.includes(page)).sort((a,b)=>a.ok-b.ok);
+  $("#srcs").innerHTML=`<table><tr><th>來源</th><th>語言</th><th>本次結果</th></tr>${s.map(x=>`<tr><td><a href="${url(x.home)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></td><td>${LANG[x.lang]||""}</td><td>${x.ok?`讀到 ${x.read}，採用 ${x.kept}`:`<span class="bad">失敗：${esc(x.error)}</span>${x.last_ok?`<br>上次成功 ${day(x.last_ok)}`:""}`}</td></tr>`).join("")}</table>`}
+
+async function radar(){
+  [L,D,TW,ST,MAP]=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),opt("assets/map.json")]);
+  stamp();if(!D||!L||!MAP)return;
+  tags=page==="war"?L.war:L.diseases;
+  const since=Date.now()-6048e5;D.items.forEach(i=>{if(Date.parse(i.date)>since)i.countries.forEach(c=>counts[c]=(counts[c]||0)+1)});
+  (TW?.advisories?.data||[]).forEach(a=>levels[a.country]=Math.max(levels[a.country]||0,a.level));
+  const has=new Set([...Object.keys(levels),...D.items.flatMap(i=>i.countries)]);
+  $("#country").innerHTML=`<option value="">選擇國家或地區</option>`+Object.entries(L.countries).filter(([c])=>page==="epidemic"||has.has(c)).sort((a,b)=>(counts[b[0]]||0)-(counts[a[0]]||0)||a[1].localeCompare(b[1],"zh-Hant")).map(([c,n])=>`<option value="${c}">${esc(n)}${counts[c]?`（近 7 天 ${counts[c]} 則）`:""}</option>`).join("");
+  $("#country").onchange=e=>pick(e.target.value);
+  $("#views").onclick=e=>{const b=e.target.closest("button");if(b)drawMap(b.dataset.v)};
+  $("#map").onclick=e=>{const c=e.target.dataset?.c;if(c)pick(c,true)};
+  drawMap();pick("");focusList();filters();list();sources();if(page==="epidemic")taiwan()}
+
+async function home(){
+  const[l,e,w,s]=await Promise.all(["labels","epidemic","war","status"].map(f=>opt(`data/${f}.json`)));L=l;
+  const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc(l.countries[f.country])}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
+  fill("#fe",e,"diseases");fill("#fw",w,"war");
+  $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天早上自動查核。`:"尚無資料，第一次自動更新完成後就會顯示。"}
+
+// 加到主畫面
+let ask=null;const btn=$("#a2hs"),dlg=$("#howto");
+const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
+if(btn){
+  if(standalone)btn.hidden=true;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
+  addEventListener("appinstalled",()=>btn.hidden=true);
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  btn.onclick=async()=>{
+    if(ask){const a=ask;ask=null;a.prompt();return}
+    $("ol",dlg).innerHTML=(ios?["用 Safari 開啟這個網頁","點「分享」按鈕（方框加向上箭頭）","往下找到「加入主畫面」，再點「加入」"]:/Android/.test(navigator.userAgent)?["用 Chrome 開啟這個網頁","點右上角的選單（三個點）","選「加到主畫面」或「安裝應用程式」"]:["用 Chrome 或 Edge 開啟這個網頁","點網址列右側的安裝圖示","或從瀏覽器選單選「安裝」"]).map(t=>`<li>${t}</li>`).join("");
+    dlg.showModal()};
+  $("button",dlg).onclick=()=>dlg.close()}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+page==="home"?home():radar();

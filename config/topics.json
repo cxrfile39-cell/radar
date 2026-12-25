@@ -1,0 +1,2489 @@
+{
+ "diseases": {
+  "avian": {
+   "zh": "禽流感與新型A流",
+   "kw": {
+    "en": [
+     "avian influenza",
+     "avian flu",
+     "bird flu",
+     "H5N1",
+     "H5N5",
+     "H5N6",
+     "H7N9",
+     "H9N2",
+     "H10N3",
+     "H3N8",
+     "swine flu",
+     "novel influenza A",
+     "zoonotic influenza"
+    ],
+    "zh": [
+     "禽流感",
+     "新型A型流感",
+     "新型流感",
+     "豬流感",
+     "猪流感"
+    ],
+    "ja": [
+     "鳥インフルエンザ"
+    ],
+    "ko": [
+     "조류인플루엔자",
+     "조류독감",
+     "AI 확진"
+    ],
+    "ru": [
+     "птичий грипп",
+     "птичьего гриппа"
+    ],
+    "uk": [
+     "пташиний грип",
+     "пташиного грипу"
+    ],
+    "ar": [
+     "إنفلونزا الطيور"
+    ],
+    "fr": [
+     "grippe aviaire",
+     "influenza aviaire"
+    ],
+    "es": [
+     "gripe aviar",
+     "influenza aviar"
+    ],
+    "de": [
+     "Vogelgrippe",
+     "Geflügelpest"
+    ],
+    "pt": [
+     "gripe aviária",
+     "influenza aviária"
+    ]
+   }
+  },
+  "mers": {
+   "zh": "中東呼吸症候群",
+   "kw": {
+    "en": [
+     "MERS",
+     "MERS-CoV",
+     "Middle East respiratory syndrome"
+    ],
+    "zh": [
+     "中東呼吸症候群",
+     "中东呼吸综合征",
+     "中東呼吸綜合症"
+    ],
+    "ja": [
+     "中東呼吸器症候群",
+     "MERS"
+    ],
+    "ko": [
+     "메르스"
+    ],
+    "ar": [
+     "متلازمة الشرق الأوسط التنفسية"
+    ],
+    "fr": [
+     "MERS"
+    ],
+    "es": [
+     "MERS"
+    ],
+    "de": [
+     "MERS"
+    ],
+    "pt": [
+     "MERS"
+    ]
+   }
+  },
+  "covid": {
+   "zh": "新冠肺炎",
+   "kw": {
+    "en": [
+     "COVID",
+     "COVID-19",
+     "coronavirus",
+     "SARS-CoV-2"
+    ],
+    "zh": [
+     "新冠",
+     "COVID-19",
+     "冠狀病毒",
+     "冠状病毒"
+    ],
+    "ja": [
+     "新型コロナ",
+     "コロナ感染"
+    ],
+    "ko": [
+     "코로나19",
+     "코로나"
+    ],
+    "ru": [
+     "COVID-19",
+     "коронавирус"
+    ],
+    "uk": [
+     "COVID-19",
+     "коронавірус"
+    ],
+    "ar": [
+     "كوفيد",
+     "كورونا"
+    ],
+    "fr": [
+     "Covid",
+     "Covid-19"
+    ],
+    "es": [
+     "covid",
+     "covid-19",
+     "coronavirus"
+    ],
+    "de": [
+     "Covid",
+     "Corona",
+     "Coronavirus"
+    ],
+    "pt": [
+     "Covid",
+     "covid-19",
+     "coronavírus"
+    ]
+   }
+  },
+  "flu": {
+   "zh": "流感",
+   "kw": {
+    "en": [
+     "influenza",
+     "flu",
+     "seasonal influenza"
+    ],
+    "zh": [
+     "流感",
+     "克流感"
+    ],
+    "ja": [
+     "インフルエンザ"
+    ],
+    "ko": [
+     "인플루엔자",
+     "독감"
+    ],
+    "ru": [
+     "грипп"
+    ],
+    "uk": [
+     "грип"
+    ],
+    "ar": [
+     "الإنفلونزا",
+     "إنفلونزا"
+    ],
+    "fr": [
+     "grippe"
+    ],
+    "es": [
+     "gripe",
+     "influenza"
+    ],
+    "de": [
+     "Grippe",
+     "Influenza"
+    ],
+    "pt": [
+     "gripe",
+     "influenza"
+    ]
+   }
+  },
+  "measles": {
+   "zh": "麻疹",
+   "kw": {
+    "en": [
+     "measles"
+    ],
+    "zh": [
+     "麻疹"
+    ],
+    "ja": [
+     "麻しん",
+     "はしか",
+     "麻疹"
+    ],
+    "ko": [
+     "홍역"
+    ],
+    "ru": [
+     "корь",
+     "кори",
+     "корью"
+    ],
+    "uk": [
+     "кір",
+     "кору"
+    ],
+    "ar": [
+     "الحصبة"
+    ],
+    "fr": [
+     "rougeole"
+    ],
+    "es": [
+     "sarampión"
+    ],
+    "de": [
+     "Masern"
+    ],
+    "pt": [
+     "sarampo"
+    ]
+   }
+  },
+  "dengue": {
+   "zh": "登革熱",
+   "kw": {
+    "en": [
+     "dengue"
+    ],
+    "zh": [
+     "登革熱",
+     "登革热",
+     "登革"
+    ],
+    "ja": [
+     "デング熱"
+    ],
+    "ko": [
+     "뎅기열"
+    ],
+    "ru": [
+     "денге"
+    ],
+    "uk": [
+     "денге"
+    ],
+    "ar": [
+     "حمى الضنك"
+    ],
+    "fr": [
+     "dengue"
+    ],
+    "es": [
+     "dengue"
+    ],
+    "de": [
+     "Dengue",
+     "Denguefieber"
+    ],
+    "pt": [
+     "dengue"
+    ]
+   }
+  },
+  "chik": {
+   "zh": "屈公病",
+   "kw": {
+    "en": [
+     "chikungunya"
+    ],
+    "zh": [
+     "屈公病",
+     "基孔肯雅"
+    ],
+    "ja": [
+     "チクングニア"
+    ],
+    "ko": [
+     "치쿤구니야"
+    ],
+    "ru": [
+     "чикунгунья"
+    ],
+    "ar": [
+     "شيكونغونيا"
+    ],
+    "fr": [
+     "chikungunya"
+    ],
+    "es": [
+     "chikunguña",
+     "chikungunya"
+    ],
+    "de": [
+     "Chikungunya"
+    ],
+    "pt": [
+     "chikungunya"
+    ]
+   }
+  },
+  "zika": {
+   "zh": "茲卡病毒",
+   "kw": {
+    "en": [
+     "Zika"
+    ],
+    "zh": [
+     "茲卡",
+     "寨卡"
+    ],
+    "ja": [
+     "ジカ熱"
+    ],
+    "ko": [
+     "지카"
+    ],
+    "ru": [
+     "Зика"
+    ],
+    "ar": [
+     "زيكا"
+    ],
+    "fr": [
+     "Zika"
+    ],
+    "es": [
+     "zika"
+    ],
+    "de": [
+     "Zika"
+    ],
+    "pt": [
+     "zika"
+    ]
+   }
+  },
+  "mpox": {
+   "zh": "M痘",
+   "kw": {
+    "en": [
+     "mpox",
+     "monkeypox"
+    ],
+    "zh": [
+     "M痘",
+     "猴痘"
+    ],
+    "ja": [
+     "エムポックス",
+     "サル痘"
+    ],
+    "ko": [
+     "엠폭스"
+    ],
+    "ru": [
+     "оспа обезьян",
+     "оспы обезьян"
+    ],
+    "uk": [
+     "мавпяча віспа"
+    ],
+    "ar": [
+     "جدري القردة",
+     "إمبوكس"
+    ],
+    "fr": [
+     "mpox",
+     "variole du singe"
+    ],
+    "es": [
+     "mpox",
+     "viruela del mono",
+     "viruela símica"
+    ],
+    "de": [
+     "Mpox",
+     "Affenpocken"
+    ],
+    "pt": [
+     "mpox"
+    ]
+   }
+  },
+  "ebola": {
+   "zh": "伊波拉",
+   "kw": {
+    "en": [
+     "Ebola",
+     "Sudan virus"
+    ],
+    "zh": [
+     "伊波拉",
+     "埃博拉"
+    ],
+    "ja": [
+     "エボラ"
+    ],
+    "ko": [
+     "에볼라"
+    ],
+    "ru": [
+     "Эбола",
+     "Эболы"
+    ],
+    "uk": [
+     "Ебола"
+    ],
+    "ar": [
+     "إيبولا"
+    ],
+    "fr": [
+     "Ebola"
+    ],
+    "es": [
+     "ébola"
+    ],
+    "de": [
+     "Ebola"
+    ],
+    "pt": [
+     "ebola"
+    ]
+   }
+  },
+  "marburg": {
+   "zh": "馬堡病毒",
+   "kw": {
+    "en": [
+     "Marburg virus",
+     "Marburg"
+    ],
+    "zh": [
+     "馬堡",
+     "马尔堡"
+    ],
+    "ja": [
+     "マールブルグ"
+    ],
+    "ko": [
+     "마버그"
+    ],
+    "ru": [
+     "Марбург"
+    ],
+    "ar": [
+     "ماربورغ"
+    ],
+    "fr": [
+     "Marburg"
+    ],
+    "es": [
+     "Marburgo"
+    ],
+    "de": [
+     "Marburgvirus",
+     "Marburg-Virus"
+    ],
+    "pt": [
+     "Marburg"
+    ]
+   }
+  },
+  "nipah": {
+   "zh": "立百病毒",
+   "kw": {
+    "en": [
+     "Nipah"
+    ],
+    "zh": [
+     "立百",
+     "尼帕",
+     "尼巴病毒"
+    ],
+    "ja": [
+     "ニパウイルス"
+    ],
+    "ko": [
+     "니파"
+    ],
+    "ru": [
+     "Нипах"
+    ],
+    "ar": [
+     "نيباه"
+    ],
+    "fr": [
+     "Nipah"
+    ],
+    "es": [
+     "Nipah"
+    ],
+    "de": [
+     "Nipah"
+    ],
+    "pt": [
+     "Nipah"
+    ]
+   }
+  },
+  "cholera": {
+   "zh": "霍亂",
+   "kw": {
+    "en": [
+     "cholera",
+     "acute watery diarrhoea"
+    ],
+    "zh": [
+     "霍亂",
+     "霍乱"
+    ],
+    "ja": [
+     "コレラ"
+    ],
+    "ko": [
+     "콜레라"
+    ],
+    "ru": [
+     "холера",
+     "холеры"
+    ],
+    "uk": [
+     "холера",
+     "холери"
+    ],
+    "ar": [
+     "الكوليرا",
+     "كوليرا"
+    ],
+    "fr": [
+     "choléra"
+    ],
+    "es": [
+     "cólera"
+    ],
+    "de": [
+     "Cholera"
+    ],
+    "pt": [
+     "cólera"
+    ]
+   }
+  },
+  "ev": {
+   "zh": "腸病毒與手足口病",
+   "kw": {
+    "en": [
+     "enterovirus",
+     "EV-A71",
+     "EV-D68",
+     "hand foot and mouth",
+     "echovirus",
+     "coxsackievirus"
+    ],
+    "zh": [
+     "腸病毒",
+     "肠道病毒",
+     "手足口病",
+     "伊科病毒"
+    ],
+    "ja": [
+     "手足口病",
+     "エンテロウイルス"
+    ],
+    "ko": [
+     "수족구"
+    ],
+    "ru": [
+     "энтеровирус"
+    ],
+    "uk": [
+     "ентеровірус"
+    ],
+    "ar": [
+     "اليد والقدم والفم"
+    ],
+    "fr": [
+     "entérovirus",
+     "échovirus"
+    ],
+    "es": [
+     "enterovirus"
+    ],
+    "de": [
+     "Enterovirus",
+     "Enteroviren"
+    ],
+    "pt": [
+     "enterovírus"
+    ]
+   }
+  },
+  "polio": {
+   "zh": "小兒麻痺",
+   "kw": {
+    "en": [
+     "polio",
+     "poliovirus",
+     "poliomyelitis"
+    ],
+    "zh": [
+     "小兒麻痺",
+     "脊髓灰質炎",
+     "脊髓灰质炎"
+    ],
+    "ja": [
+     "ポリオ"
+    ],
+    "ko": [
+     "소아마비",
+     "폴리오"
+    ],
+    "ru": [
+     "полиомиелит"
+    ],
+    "uk": [
+     "поліомієліт"
+    ],
+    "ar": [
+     "شلل الأطفال"
+    ],
+    "fr": [
+     "polio",
+     "poliomyélite"
+    ],
+    "es": [
+     "polio",
+     "poliomielitis"
+    ],
+    "de": [
+     "Polio",
+     "Kinderlähmung"
+    ],
+    "pt": [
+     "poliomielite",
+     "pólio"
+    ]
+   }
+  },
+  "yellow": {
+   "zh": "黃熱病",
+   "kw": {
+    "en": [
+     "yellow fever"
+    ],
+    "zh": [
+     "黃熱病",
+     "黄热病"
+    ],
+    "ja": [
+     "黄熱"
+    ],
+    "ko": [
+     "황열"
+    ],
+    "ru": [
+     "желтая лихорадка"
+    ],
+    "ar": [
+     "الحمى الصفراء"
+    ],
+    "fr": [
+     "fièvre jaune"
+    ],
+    "es": [
+     "fiebre amarilla"
+    ],
+    "de": [
+     "Gelbfieber"
+    ],
+    "pt": [
+     "febre amarela"
+    ]
+   }
+  },
+  "malaria": {
+   "zh": "瘧疾",
+   "kw": {
+    "en": [
+     "malaria"
+    ],
+    "zh": [
+     "瘧疾",
+     "疟疾"
+    ],
+    "ja": [
+     "マラリア"
+    ],
+    "ko": [
+     "말라리아"
+    ],
+    "ru": [
+     "малярия",
+     "малярии"
+    ],
+    "uk": [
+     "малярія"
+    ],
+    "ar": [
+     "الملاريا"
+    ],
+    "fr": [
+     "paludisme"
+    ],
+    "es": [
+     "malaria",
+     "paludismo"
+    ],
+    "de": [
+     "Malaria"
+    ],
+    "pt": [
+     "malária"
+    ]
+   }
+  },
+  "plague": {
+   "zh": "鼠疫",
+   "kw": {
+    "en": [
+     "pneumonic plague",
+     "bubonic plague",
+     "plague"
+    ],
+    "zh": [
+     "鼠疫"
+    ],
+    "ja": [
+     "ペスト"
+    ],
+    "ko": [
+     "페스트"
+    ],
+    "ru": [
+     "чума"
+    ],
+    "ar": [
+     "الطاعون"
+    ],
+    "fr": [
+     "peste"
+    ],
+    "es": [
+     "peste bubónica"
+    ],
+    "de": [
+     "Beulenpest"
+    ],
+    "pt": [
+     "peste bubônica"
+    ]
+   }
+  },
+  "hanta": {
+   "zh": "漢他病毒",
+   "kw": {
+    "en": [
+     "hantavirus"
+    ],
+    "zh": [
+     "漢他",
+     "汉坦"
+    ],
+    "ja": [
+     "ハンタウイルス"
+    ],
+    "ko": [
+     "한타바이러스"
+    ],
+    "ru": [
+     "хантавирус"
+    ],
+    "ar": [
+     "فيروس هانتا"
+    ],
+    "fr": [
+     "hantavirus"
+    ],
+    "es": [
+     "hantavirus"
+    ],
+    "de": [
+     "Hantavirus"
+    ],
+    "pt": [
+     "hantavírus"
+    ]
+   }
+  },
+  "mening": {
+   "zh": "流行性腦脊髓膜炎",
+   "kw": {
+    "en": [
+     "meningococcal",
+     "meningitis"
+    ],
+    "zh": [
+     "腦膜炎",
+     "脑膜炎",
+     "流行性腦脊髓膜炎"
+    ],
+    "ja": [
+     "髄膜炎"
+    ],
+    "ko": [
+     "수막염",
+     "뇌수막염"
+    ],
+    "ru": [
+     "менингит",
+     "менингококк"
+    ],
+    "uk": [
+     "менінгіт"
+    ],
+    "ar": [
+     "السحايا"
+    ],
+    "fr": [
+     "méningite",
+     "méningocoque"
+    ],
+    "es": [
+     "meningitis"
+    ],
+    "de": [
+     "Meningitis",
+     "Meningokokken"
+    ],
+    "pt": [
+     "meningite"
+    ]
+   }
+  },
+  "pertussis": {
+   "zh": "百日咳",
+   "kw": {
+    "en": [
+     "pertussis",
+     "whooping cough"
+    ],
+    "zh": [
+     "百日咳"
+    ],
+    "ja": [
+     "百日せき",
+     "百日咳"
+    ],
+    "ko": [
+     "백일해"
+    ],
+    "ru": [
+     "коклюш"
+    ],
+    "uk": [
+     "кашлюк"
+    ],
+    "ar": [
+     "السعال الديكي"
+    ],
+    "fr": [
+     "coqueluche"
+    ],
+    "es": [
+     "tosferina",
+     "tos ferina"
+    ],
+    "de": [
+     "Keuchhusten"
+    ],
+    "pt": [
+     "coqueluche"
+    ]
+   }
+  },
+  "dip": {
+   "zh": "白喉",
+   "kw": {
+    "en": [
+     "diphtheria"
+    ],
+    "zh": [
+     "白喉"
+    ],
+    "ja": [
+     "ジフテリア"
+    ],
+    "ko": [
+     "디프테리아"
+    ],
+    "ru": [
+     "дифтерия"
+    ],
+    "ar": [
+     "الخناق",
+     "الدفتيريا"
+    ],
+    "fr": [
+     "diphtérie"
+    ],
+    "es": [
+     "difteria"
+    ],
+    "de": [
+     "Diphtherie"
+    ],
+    "pt": [
+     "difteria"
+    ]
+   }
+  },
+  "rabies": {
+   "zh": "狂犬病",
+   "kw": {
+    "en": [
+     "rabies"
+    ],
+    "zh": [
+     "狂犬病"
+    ],
+    "ja": [
+     "狂犬病"
+    ],
+    "ko": [
+     "광견병"
+    ],
+    "ru": [
+     "бешенство"
+    ],
+    "uk": [
+     "сказ"
+    ],
+    "ar": [
+     "داء الكلب"
+    ],
+    "fr": [
+     "la rage"
+    ],
+    "es": [
+     "rabia"
+    ],
+    "de": [
+     "Tollwut"
+    ],
+    "pt": [
+     "raiva humana"
+    ]
+   }
+  },
+  "tb": {
+   "zh": "結核病",
+   "kw": {
+    "en": [
+     "tuberculosis"
+    ],
+    "zh": [
+     "結核",
+     "结核"
+    ],
+    "ja": [
+     "結核"
+    ],
+    "ko": [
+     "결핵"
+    ],
+    "ru": [
+     "туберкулез",
+     "туберкулёз"
+    ],
+    "uk": [
+     "туберкульоз"
+    ],
+    "ar": [
+     "السل"
+    ],
+    "fr": [
+     "tuberculose"
+    ],
+    "es": [
+     "tuberculosis"
+    ],
+    "de": [
+     "Tuberkulose"
+    ],
+    "pt": [
+     "tuberculose"
+    ]
+   }
+  },
+  "je": {
+   "zh": "日本腦炎",
+   "kw": {
+    "en": [
+     "Japanese encephalitis"
+    ],
+    "zh": [
+     "日本腦炎",
+     "日本脑炎",
+     "乙型脑炎"
+    ],
+    "ja": [
+     "日本脳炎"
+    ],
+    "ko": [
+     "일본뇌염"
+    ]
+   }
+  },
+  "rsv": {
+   "zh": "呼吸道融合病毒與HMPV",
+   "kw": {
+    "en": [
+     "RSV",
+     "respiratory syncytial virus",
+     "HMPV",
+     "metapneumovirus"
+    ],
+    "zh": [
+     "呼吸道融合病毒",
+     "呼吸道合胞病毒",
+     "人類間質肺炎病毒",
+     "偏肺病毒",
+     "RSV"
+    ],
+    "ja": [
+     "RSウイルス",
+     "ヒトメタニューモウイルス"
+    ],
+    "ko": [
+     "RS바이러스",
+     "메타뉴모바이러스"
+    ],
+    "fr": [
+     "VRS",
+     "bronchiolite"
+    ],
+    "es": [
+     "VRS",
+     "bronquiolitis"
+    ],
+    "de": [
+     "RSV"
+    ],
+    "pt": [
+     "VSR"
+    ]
+   }
+  },
+  "myco": {
+   "zh": "黴漿菌",
+   "kw": {
+    "en": [
+     "mycoplasma"
+    ],
+    "zh": [
+     "黴漿菌",
+     "支原体",
+     "支原體"
+    ],
+    "ja": [
+     "マイコプラズマ"
+    ],
+    "ko": [
+     "마이코플라스마"
+    ]
+   }
+  },
+  "noro": {
+   "zh": "諾羅與食媒感染",
+   "kw": {
+    "en": [
+     "norovirus",
+     "salmonella",
+     "listeria",
+     "E. coli",
+     "botulism"
+    ],
+    "zh": [
+     "諾羅",
+     "诺如",
+     "沙門氏",
+     "沙门氏",
+     "李斯特菌",
+     "肉毒桿菌",
+     "食品中毒",
+     "食物中毒"
+    ],
+    "ja": [
+     "ノロウイルス",
+     "食中毒",
+     "サルモネラ"
+    ],
+    "ko": [
+     "노로바이러스",
+     "식중독"
+    ],
+    "ru": [
+     "норовирус",
+     "сальмонелл"
+    ],
+    "fr": [
+     "norovirus",
+     "salmonelle",
+     "listeria"
+    ],
+    "es": [
+     "norovirus",
+     "salmonela",
+     "listeria"
+    ],
+    "de": [
+     "Norovirus",
+     "Salmonellen",
+     "Listerien"
+    ],
+    "pt": [
+     "norovírus",
+     "salmonela"
+    ]
+   }
+  },
+  "lassa": {
+   "zh": "拉薩熱",
+   "kw": {
+    "en": [
+     "Lassa fever",
+     "Lassa"
+    ],
+    "zh": [
+     "拉薩熱",
+     "拉沙热"
+    ],
+    "ja": [
+     "ラッサ熱"
+    ],
+    "fr": [
+     "fièvre de Lassa"
+    ],
+    "de": [
+     "Lassafieber"
+    ]
+   }
+  },
+  "cchf": {
+   "zh": "克里米亞剛果出血熱",
+   "kw": {
+    "en": [
+     "Crimean-Congo",
+     "CCHF"
+    ],
+    "zh": [
+     "克里米亞-剛果出血熱",
+     "克里米亞剛果出血熱",
+     "克里米亚刚果出血热"
+    ],
+    "ja": [
+     "クリミア・コンゴ出血熱"
+    ],
+    "ar": [
+     "حمى القرم"
+    ],
+    "es": [
+     "Crimea-Congo",
+     "Crimea Congo"
+    ],
+    "fr": [
+     "Crimée-Congo"
+    ]
+   }
+  },
+  "rvf": {
+   "zh": "裂谷熱",
+   "kw": {
+    "en": [
+     "Rift Valley fever"
+    ],
+    "zh": [
+     "裂谷熱",
+     "裂谷热"
+    ],
+    "fr": [
+     "fièvre de la vallée du Rift"
+    ],
+    "es": [
+     "fiebre del Valle del Rift"
+    ]
+   }
+  },
+  "wnv": {
+   "zh": "西尼羅熱",
+   "kw": {
+    "en": [
+     "West Nile"
+    ],
+    "zh": [
+     "西尼羅",
+     "西尼罗"
+    ],
+    "ja": [
+     "西ナイル"
+    ],
+    "fr": [
+     "Nil occidental"
+    ],
+    "es": [
+     "Nilo Occidental"
+    ],
+    "de": [
+     "West-Nil"
+    ]
+   }
+  },
+  "sfts": {
+   "zh": "發熱伴血小板減少綜合症",
+   "kw": {
+    "en": [
+     "SFTS",
+     "severe fever with thrombocytopenia"
+    ],
+    "zh": [
+     "發熱伴血小板減少",
+     "发热伴血小板减少"
+    ],
+    "ja": [
+     "SFTS"
+    ],
+    "ko": [
+     "SFTS",
+     "중증열성혈소판감소증후군"
+    ]
+   }
+  },
+  "amr": {
+   "zh": "抗藥性細菌",
+   "kw": {
+    "en": [
+     "antimicrobial resistance",
+     "Candida auris",
+     "drug-resistant",
+     "superbug"
+    ],
+    "zh": [
+     "抗藥性",
+     "耐药菌",
+     "耳念珠菌"
+    ],
+    "ja": [
+     "薬剤耐性"
+    ],
+    "ko": [
+     "항생제 내성"
+    ],
+    "fr": [
+     "antibiorésistance"
+    ],
+    "es": [
+     "resistencia antimicrobiana"
+    ],
+    "de": [
+     "multiresistente"
+    ]
+   }
+  },
+  "unknown": {
+   "zh": "不明或新興疾病",
+   "kw": {
+    "en": [
+     "unknown disease",
+     "undiagnosed disease",
+     "mystery illness",
+     "Disease X",
+     "unexplained deaths"
+    ],
+    "zh": [
+     "不明肺炎",
+     "不明疾病",
+     "不明原因"
+    ],
+    "ja": [
+     "原因不明の肺炎"
+    ],
+    "ko": [
+     "원인불명"
+    ],
+    "ru": [
+     "неизвестная болезнь"
+    ],
+    "ar": [
+     "مرض غامض",
+     "مرض مجهول"
+    ],
+    "fr": [
+     "maladie inconnue",
+     "maladie mystérieuse"
+    ],
+    "es": [
+     "enfermedad desconocida"
+    ],
+    "de": [
+     "mysteriöse Krankheit"
+    ],
+    "pt": [
+     "doença misteriosa",
+     "doença desconhecida"
+    ]
+   }
+  },
+  "outbreak": {
+   "zh": "疫情（未指明疾病）",
+   "kw": {
+    "en": [
+     "outbreak",
+     "outbreaks",
+     "epidemic",
+     "pandemic",
+     "infectious disease",
+     "public health emergency"
+    ],
+    "zh": [
+     "疫情",
+     "傳染病",
+     "传染病",
+     "群聚感染",
+     "防疫"
+    ],
+    "ja": [
+     "感染症",
+     "集団感染",
+     "感染拡大"
+    ],
+    "ko": [
+     "감염병",
+     "집단감염",
+     "전염병"
+    ],
+    "ru": [
+     "эпидемия",
+     "эпидемии",
+     "вспышка заболевания",
+     "инфекци"
+    ],
+    "uk": [
+     "епідемія",
+     "епідемії",
+     "спалах захворювання"
+    ],
+    "ar": [
+     "وباء",
+     "تفشي مرض",
+     "أمراض معدية"
+    ],
+    "fr": [
+     "épidémie",
+     "maladie infectieuse"
+    ],
+    "es": [
+     "epidemia",
+     "brote de",
+     "enfermedad infecciosa"
+    ],
+    "de": [
+     "Epidemie",
+     "Seuche",
+     "Infektionskrankheit"
+    ],
+    "pt": [
+     "epidemia",
+     "surto de",
+     "doença infecciosa"
+    ]
+   }
+  }
+ },
+ "war": {
+  "strike": {
+   "zh": "攻擊與交戰",
+   "kw": {
+    "en": [
+     "airstrike",
+     "airstrikes",
+     "air strike",
+     "air strikes",
+     "strikes on",
+     "strikes kill",
+     "strike kills",
+     "strike on",
+     "shelling",
+     "bombardment",
+     "bombing",
+     "offensive",
+     "front line",
+     "frontline",
+     "troops",
+     "invasion",
+     "militants",
+     "rebels",
+     "insurgents",
+     "war",
+     "warfare",
+     "battlefield",
+     "armed group",
+     "armed conflict",
+     "clashes",
+     "military operation",
+     "occupied"
+    ],
+    "zh": [
+     "空襲",
+     "空袭",
+     "砲擊",
+     "炮击",
+     "轟炸",
+     "轰炸",
+     "交戰",
+     "交火",
+     "攻勢",
+     "攻势",
+     "前線",
+     "前线",
+     "入侵",
+     "戰爭",
+     "战争",
+     "戰事",
+     "战事",
+     "戰火",
+     "武裝分子",
+     "武装分子",
+     "武裝衝突",
+     "武装冲突",
+     "俄烏戰",
+     "開戰",
+     "軍事行動",
+     "军事行动",
+     "襲擊",
+     "袭击"
+    ],
+    "ja": [
+     "空爆",
+     "砲撃",
+     "侵攻",
+     "戦争",
+     "戦闘",
+     "武装勢力",
+     "前線",
+     "戦況",
+     "軍事作戦",
+     "攻撃"
+    ],
+    "ko": [
+     "공습",
+     "포격",
+     "침공",
+     "전쟁",
+     "교전",
+     "무장단체",
+     "전투",
+     "폭격"
+    ],
+    "ru": [
+     "авиаудар",
+     "обстрел",
+     "удар по",
+     "удары по",
+     "войн",
+     "боевые действия",
+     "боевых действий",
+     "фронт",
+     "наступлени",
+     "спецоперац",
+     "СВО",
+     "атак"
+    ],
+    "uk": [
+     "авіаудар",
+     "обстріл",
+     "війн",
+     "фронт",
+     "окупант",
+     "удар по",
+     "атак",
+     "наступ"
+    ],
+    "ar": [
+     "غارة",
+     "غارات",
+     "قصف",
+     "الحرب",
+     "حرب",
+     "هجوم",
+     "معارك",
+     "اشتباكات",
+     "توغل"
+    ],
+    "fr": [
+     "frappe",
+     "frappes",
+     "bombardement",
+     "bombardements",
+     "guerre",
+     "offensive",
+     "rebelles",
+     "combats",
+     "invasion"
+    ],
+    "es": [
+     "bombardeo",
+     "bombardeos",
+     "guerra",
+     "ofensiva",
+     "invasión",
+     "combates",
+     "ataque aéreo",
+     "rebeldes"
+    ],
+    "de": [
+     "Luftangriff",
+     "Luftangriffe",
+     "Krieg",
+     "Angriffskrieg",
+     "Offensive",
+     "Front",
+     "Invasion",
+     "Gefechte",
+     "Angriff",
+     "Angriffe"
+    ],
+    "pt": [
+     "bombardeio",
+     "bombardeios",
+     "guerra",
+     "ofensiva",
+     "invasão",
+     "combates",
+     "ataque aéreo"
+    ]
+   }
+  },
+  "missile": {
+   "zh": "飛彈與無人機",
+   "kw": {
+    "en": [
+     "missile",
+     "missiles",
+     "drone",
+     "drones",
+     "UAV",
+     "rocket attack",
+     "rockets",
+     "air defence",
+     "air defense"
+    ],
+    "zh": [
+     "飛彈",
+     "导弹",
+     "導彈",
+     "無人機",
+     "无人机",
+     "防空",
+     "火箭彈",
+     "火箭弹"
+    ],
+    "ja": [
+     "ミサイル",
+     "無人機",
+     "ドローン"
+    ],
+    "ko": [
+     "미사일",
+     "드론",
+     "무인기"
+    ],
+    "ru": [
+     "ракет",
+     "беспилотник",
+     "БПЛА",
+     "дрон",
+     "ПВО"
+    ],
+    "uk": [
+     "ракет",
+     "безпілотник",
+     "БпЛА",
+     "дрон",
+     "шахед",
+     "ППО"
+    ],
+    "ar": [
+     "صاروخ",
+     "صواريخ",
+     "مسيّرة",
+     "مسيرات",
+     "طائرة مسيرة"
+    ],
+    "fr": [
+     "missile",
+     "missiles",
+     "drone",
+     "drones"
+    ],
+    "es": [
+     "misil",
+     "misiles",
+     "dron",
+     "drones"
+    ],
+    "de": [
+     "Rakete",
+     "Raketen",
+     "Drohne",
+     "Drohnen",
+     "Drohnenangriff"
+    ],
+    "pt": [
+     "míssil",
+     "mísseis",
+     "drone",
+     "drones"
+    ]
+   }
+  },
+  "talks": {
+   "zh": "停火與談判",
+   "kw": {
+    "en": [
+     "ceasefire",
+     "cease-fire",
+     "truce",
+     "peace talks",
+     "peace deal",
+     "peace plan",
+     "peace agreement",
+     "hostage",
+     "hostages",
+     "prisoner swap",
+     "armistice"
+    ],
+    "zh": [
+     "停火",
+     "休戰",
+     "停戰",
+     "停战",
+     "和談",
+     "和谈",
+     "和平協議",
+     "和平协议",
+     "人質",
+     "换俘",
+     "換俘"
+    ],
+    "ja": [
+     "停戦",
+     "和平交渉",
+     "和平合意",
+     "人質"
+    ],
+    "ko": [
+     "휴전",
+     "평화협상",
+     "종전",
+     "인질"
+    ],
+    "ru": [
+     "прекращени огня",
+     "перемири",
+     "мирные переговоры",
+     "мирных переговоров",
+     "обмен пленными"
+    ],
+    "uk": [
+     "перемир",
+     "припинення вогню",
+     "мирні переговори",
+     "обмін полоненими"
+    ],
+    "ar": [
+     "وقف إطلاق النار",
+     "هدنة",
+     "الهدنة",
+     "مفاوضات السلام",
+     "الأسرى"
+    ],
+    "fr": [
+     "cessez-le-feu",
+     "trêve",
+     "pourparlers de paix",
+     "accord de paix",
+     "otages"
+    ],
+    "es": [
+     "alto el fuego",
+     "tregua",
+     "conversaciones de paz",
+     "acuerdo de paz",
+     "rehenes"
+    ],
+    "de": [
+     "Waffenruhe",
+     "Waffenstillstand",
+     "Friedensgespräche",
+     "Friedensplan",
+     "Geiseln"
+    ],
+    "pt": [
+     "cessar-fogo",
+     "trégua",
+     "acordo de paz",
+     "reféns"
+    ]
+   }
+  },
+  "drill": {
+   "zh": "軍演與軍事動態",
+   "kw": {
+    "en": [
+     "military exercise",
+     "military exercises",
+     "military drill",
+     "military drills",
+     "live-fire",
+     "warship",
+     "warships",
+     "aircraft carrier",
+     "fighter jet",
+     "fighter jets",
+     "coast guard",
+     "gray zone",
+     "grey zone",
+     "naval",
+     "navy",
+     "air force",
+     "arms sale",
+     "arms sales",
+     "PLA",
+     "ADIZ",
+     "submarine",
+     "defense ministry",
+     "defence ministry",
+     "military",
+     "Taiwan Strait",
+     "South China Sea"
+    ],
+    "zh": [
+     "軍演",
+     "军演",
+     "演習",
+     "演习",
+     "共機",
+     "共艦",
+     "軍艦",
+     "军舰",
+     "航母",
+     "航空母艦",
+     "戰機",
+     "战机",
+     "海警",
+     "灰色地帶",
+     "防空識別區",
+     "軍售",
+     "军售",
+     "潛艦",
+     "潜艇",
+     "國防部",
+     "国防部",
+     "戰備",
+     "联合战备警巡",
+     "聯合戰備警巡",
+     "台海",
+     "臺海",
+     "南海",
+     "飛官",
+     "國軍",
+     "国防",
+     "國防",
+     "軍事"
+    ],
+    "ja": [
+     "軍事演習",
+     "演習",
+     "空母",
+     "艦艇",
+     "戦闘機",
+     "海警",
+     "領海侵入",
+     "自衛隊",
+     "防衛省",
+     "台湾有事",
+     "潜水艦",
+     "尖閣"
+    ],
+    "ko": [
+     "군사훈련",
+     "연합훈련",
+     "항공모함",
+     "전투기",
+     "잠수함",
+     "합참",
+     "국방부",
+     "해군"
+    ],
+    "ru": [
+     "учения",
+     "авианос",
+     "истребител",
+     "Минобороны",
+     "военные"
+    ],
+    "uk": [
+     "навчання військ",
+     "авіанос",
+     "винищувач",
+     "Міноборони"
+    ],
+    "ar": [
+     "مناورات",
+     "حاملة طائرات",
+     "مقاتلات",
+     "وزارة الدفاع"
+    ],
+    "fr": [
+     "exercices militaires",
+     "manœuvres",
+     "porte-avions",
+     "avions de chasse",
+     "marine nationale",
+     "militaire",
+     "armée"
+    ],
+    "es": [
+     "maniobras militares",
+     "ejercicios militares",
+     "portaaviones",
+     "cazas",
+     "ejército",
+     "militar"
+    ],
+    "de": [
+     "Militärübung",
+     "Manöver",
+     "Flugzeugträger",
+     "Kampfjets",
+     "Bundeswehr",
+     "Militär"
+    ],
+    "pt": [
+     "exercícios militares",
+     "porta-aviões",
+     "caças",
+     "exército",
+     "militar"
+    ]
+   }
+  },
+  "nuclear": {
+   "zh": "核武與戰略武器",
+   "kw": {
+    "en": [
+     "nuclear weapon",
+     "nuclear weapons",
+     "nuclear test",
+     "uranium",
+     "enrichment",
+     "ballistic missile",
+     "ballistic missiles",
+     "ICBM",
+     "nuclear plant",
+     "nuclear power plant",
+     "IAEA"
+    ],
+    "zh": [
+     "核武",
+     "核武器",
+     "核試",
+     "核试",
+     "濃縮鈾",
+     "浓缩铀",
+     "彈道飛彈",
+     "弹道导弹",
+     "洲際飛彈",
+     "核電廠",
+     "扎波羅熱核"
+    ],
+    "ja": [
+     "核兵器",
+     "核実験",
+     "弾道ミサイル",
+     "ウラン濃縮"
+    ],
+    "ko": [
+     "핵무기",
+     "핵실험",
+     "탄도미사일",
+     "ICBM",
+     "핵잠"
+    ],
+    "ru": [
+     "ядерн",
+     "АЭС",
+     "МАГАТЭ"
+    ],
+    "uk": [
+     "ядерн",
+     "АЕС",
+     "МАГАТЕ"
+    ],
+    "ar": [
+     "نووي",
+     "النووي",
+     "اليورانيوم",
+     "باليستي"
+    ],
+    "fr": [
+     "nucléaire",
+     "uranium"
+    ],
+    "es": [
+     "nuclear",
+     "uranio"
+    ],
+    "de": [
+     "Atomwaffen",
+     "Atomwaffe",
+     "Uran",
+     "Atomkraftwerk"
+    ],
+    "pt": [
+     "arma nuclear",
+     "armas nucleares",
+     "urânio"
+    ]
+   }
+  },
+  "sanction": {
+   "zh": "制裁與管制",
+   "kw": {
+    "en": [
+     "sanction",
+     "sanctions",
+     "export control",
+     "export controls",
+     "embargo",
+     "blockade"
+    ],
+    "zh": [
+     "制裁",
+     "出口管制",
+     "禁運",
+     "禁运",
+     "封鎖",
+     "封锁"
+    ],
+    "ja": [
+     "制裁",
+     "輸出規制",
+     "封鎖"
+    ],
+    "ko": [
+     "제재",
+     "수출통제",
+     "봉쇄"
+    ],
+    "ru": [
+     "санкци",
+     "эмбарго",
+     "блокад"
+    ],
+    "uk": [
+     "санкці",
+     "ембарго",
+     "блокад"
+    ],
+    "ar": [
+     "عقوبات",
+     "العقوبات",
+     "حصار"
+    ],
+    "fr": [
+     "sanctions",
+     "embargo",
+     "blocus"
+    ],
+    "es": [
+     "sanciones",
+     "embargo",
+     "bloqueo naval"
+    ],
+    "de": [
+     "Sanktionen",
+     "Embargo",
+     "Blockade"
+    ],
+    "pt": [
+     "sanções",
+     "embargo",
+     "bloqueio naval"
+    ]
+   }
+  },
+  "energy": {
+   "zh": "能源",
+   "kw": {
+    "en": [
+     "oil price",
+     "oil prices",
+     "crude",
+     "Brent",
+     "natural gas",
+     "LNG",
+     "refinery",
+     "refineries",
+     "pipeline",
+     "power grid",
+     "blackout",
+     "blackouts",
+     "energy infrastructure",
+     "OPEC",
+     "OPEC+",
+     "oil tanker",
+     "oil tankers"
+    ],
+    "zh": [
+     "油價",
+     "油价",
+     "原油",
+     "天然氣",
+     "天然气",
+     "煉油",
+     "炼油",
+     "停電",
+     "停电",
+     "電網",
+     "电网",
+     "能源",
+     "輸油管"
+    ],
+    "ja": [
+     "原油",
+     "天然ガス",
+     "LNG",
+     "停電",
+     "製油所",
+     "エネルギー",
+     "ガソリン"
+    ],
+    "ko": [
+     "유가",
+     "원유",
+     "천연가스",
+     "정전",
+     "정유",
+     "에너지"
+    ],
+    "ru": [
+     "нефт",
+     "газопровод",
+     "СПГ",
+     "НПЗ",
+     "энергетик",
+     "блэкаут"
+    ],
+    "uk": [
+     "нафт",
+     "газопровід",
+     "НПЗ",
+     "енергетик",
+     "блекаут",
+     "знеструм"
+    ],
+    "ar": [
+     "النفط",
+     "الغاز",
+     "مصفاة",
+     "انقطاع الكهرباء"
+    ],
+    "fr": [
+     "pétrole",
+     "gaz naturel",
+     "raffinerie",
+     "coupures de courant",
+     "énergie"
+    ],
+    "es": [
+     "petróleo",
+     "gas natural",
+     "refinería",
+     "apagón",
+     "apagones",
+     "energía"
+    ],
+    "de": [
+     "Ölpreis",
+     "Öl",
+     "Erdgas",
+     "Raffinerie",
+     "Stromausfall",
+     "Energie"
+    ],
+    "pt": [
+     "petróleo",
+     "gás natural",
+     "refinaria",
+     "apagão",
+     "energia"
+    ]
+   }
+  },
+  "shipping": {
+   "zh": "航運與航線",
+   "kw": {
+    "en": [
+     "shipping",
+     "Red Sea",
+     "Strait of Hormuz",
+     "Hormuz",
+     "Suez Canal",
+     "Bab el-Mandeb",
+     "tanker",
+     "tankers",
+     "container ship",
+     "cargo ship",
+     "bulk carrier",
+     "freight",
+     "undersea cable",
+     "subsea cable",
+     "airspace closed",
+     "airspace closure"
+    ],
+    "zh": [
+     "航運",
+     "航运",
+     "紅海",
+     "红海",
+     "荷莫茲",
+     "霍爾木茲",
+     "霍尔木兹",
+     "蘇伊士",
+     "苏伊士",
+     "油輪",
+     "油轮",
+     "貨輪",
+     "货轮",
+     "運價",
+     "海底電纜",
+     "海纜",
+     "海底电缆",
+     "航班取消",
+     "領空關閉"
+    ],
+    "ja": [
+     "紅海",
+     "ホルムズ",
+     "スエズ運河",
+     "タンカー",
+     "海運",
+     "海底ケーブル"
+    ],
+    "ko": [
+     "홍해",
+     "호르무즈",
+     "수에즈",
+     "유조선",
+     "해운",
+     "해저케이블"
+    ],
+    "ru": [
+     "Красном море",
+     "Ормуз",
+     "танкер",
+     "судоходств"
+    ],
+    "uk": [
+     "Червоному морі",
+     "Ормуз",
+     "танкер",
+     "судноплав"
+    ],
+    "ar": [
+     "البحر الأحمر",
+     "هرمز",
+     "قناة السويس",
+     "ناقلة نفط",
+     "الملاحة"
+    ],
+    "fr": [
+     "mer Rouge",
+     "Ormuz",
+     "canal de Suez",
+     "pétrolier",
+     "fret maritime"
+    ],
+    "es": [
+     "mar Rojo",
+     "Ormuz",
+     "canal de Suez",
+     "petrolero",
+     "transporte marítimo"
+    ],
+    "de": [
+     "Rotes Meer",
+     "Roten Meer",
+     "Hormus",
+     "Suezkanal",
+     "Tanker",
+     "Schifffahrt"
+    ],
+    "pt": [
+     "mar Vermelho",
+     "Ormuz",
+     "canal de Suez",
+     "petroleiro",
+     "navio-tanque"
+    ]
+   }
+  },
+  "food": {
+   "zh": "糧食與物價",
+   "kw": {
+    "en": [
+     "food security",
+     "food crisis",
+     "famine",
+     "grain exports",
+     "grain",
+     "wheat prices",
+     "fertilizer",
+     "fertiliser",
+     "food prices",
+     "hunger"
+    ],
+    "zh": [
+     "糧食",
+     "粮食",
+     "飢荒",
+     "饥荒",
+     "小麥",
+     "小麦",
+     "化肥",
+     "物價",
+     "通膨",
+     "通胀"
+    ],
+    "ja": [
+     "食料危機",
+     "食糧",
+     "飢饉",
+     "小麦",
+     "肥料",
+     "物価高"
+    ],
+    "ko": [
+     "식량",
+     "기근",
+     "밀 가격",
+     "비료",
+     "물가"
+    ],
+    "ru": [
+     "зерно",
+     "зерна",
+     "голод",
+     "удобрени"
+    ],
+    "uk": [
+     "зерно",
+     "зерна",
+     "голод",
+     "добрив"
+    ],
+    "ar": [
+     "المجاعة",
+     "مجاعة",
+     "القمح",
+     "الأمن الغذائي"
+    ],
+    "fr": [
+     "famine",
+     "céréales",
+     "blé",
+     "sécurité alimentaire",
+     "engrais"
+    ],
+    "es": [
+     "hambruna",
+     "cereales",
+     "trigo",
+     "seguridad alimentaria",
+     "fertilizantes"
+    ],
+    "de": [
+     "Hungersnot",
+     "Getreide",
+     "Weizen",
+     "Düngemittel"
+    ],
+    "pt": [
+     "fome",
+     "cereais",
+     "trigo",
+     "segurança alimentar",
+     "fertilizantes"
+    ]
+   }
+  },
+  "medicine": {
+   "zh": "藥品與醫療供應",
+   "kw": {
+    "en": [
+     "drug shortage",
+     "drug shortages",
+     "medicine shortage",
+     "medical supplies",
+     "medical supply",
+     "pharmaceutical supply",
+     "hospital struck",
+     "hospitals"
+    ],
+    "zh": [
+     "缺藥",
+     "药品短缺",
+     "藥品供應",
+     "醫療物資",
+     "医疗物资",
+     "原料藥",
+     "藥品短缺",
+     "醫院遇襲",
+     "医院遭"
+    ],
+    "ja": [
+     "医薬品不足",
+     "医療物資",
+     "薬不足"
+    ],
+    "ko": [
+     "의약품 부족",
+     "의료물자",
+     "품절약"
+    ],
+    "ru": [
+     "дефицит лекарств"
+    ],
+    "uk": [
+     "дефіцит ліків"
+    ],
+    "ar": [
+     "نقص الأدوية",
+     "المستلزمات الطبية"
+    ],
+    "fr": [
+     "pénurie de médicaments",
+     "fournitures médicales"
+    ],
+    "es": [
+     "escasez de medicamentos",
+     "desabastecimiento de medicamentos",
+     "suministros médicos"
+    ],
+    "de": [
+     "Medikamentenmangel",
+     "Arzneimittelengpässe",
+     "Lieferengpass"
+    ],
+    "pt": [
+     "falta de medicamentos",
+     "suprimentos médicos"
+    ]
+   }
+  }
+ },
+ "mask": {
+  "en": [
+   "heart attack",
+   "shark attack",
+   "trade war",
+   "price war",
+   "cold war",
+   "world war ii",
+   "second world war",
+   "world war i",
+   "civil war-era",
+   "star wars",
+   "new mexico",
+   "guinea pig",
+   "guinea pigs",
+   "german measles",
+   "indian ocean",
+   "latin america",
+   "south america",
+   "north america",
+   "central america",
+   "west nile",
+   "american football",
+   "stomach flu",
+   "warner"
+  ],
+  "zh": [
+   "貿易戰爭",
+   "貿易戰",
+   "贸易战",
+   "關稅戰",
+   "二戰",
+   "二次世界大戰",
+   "第二次世界大戰",
+   "二战",
+   "印度洋",
+   "中南美",
+   "拉丁美洲",
+   "南美",
+   "北美",
+   "心臟病發作",
+   "日本腦炎",
+   "日本脑炎",
+   "能源車",
+   "新能源",
+   "疫情後",
+   "疫情前",
+   "疫情期間"
+  ],
+  "ja": [
+   "日本脳炎",
+   "貿易戦争",
+   "第二次世界大戦",
+   "太平洋戦争",
+   "日本海",
+   "西日本",
+   "東日本",
+   "北日本",
+   "日本列島",
+   "インド洋"
+  ],
+  "ko": [
+   "인도주의",
+   "인도적",
+   "일본뇌염",
+   "한국전쟁",
+   "인도양",
+   "무역전쟁",
+   "미국프로야구"
+  ],
+  "fr": [
+   "Seconde Guerre mondiale",
+   "guerre commerciale"
+  ],
+  "es": [
+   "Segunda Guerra Mundial",
+   "guerra comercial"
+  ],
+  "de": [
+   "Zweiter Weltkrieg",
+   "Zweiten Weltkrieg",
+   "Handelskrieg"
+  ],
+  "pt": [
+   "Segunda Guerra Mundial",
+   "guerra comercial"
+  ],
+  "ar": [
+   "الحرب العالمية الثانية"
+  ],
+  "ru": [
+   "Великой Отечественной войны",
+   "Второй мировой войны"
+  ],
+  "uk": [
+   "Другої світової війни"
+  ]
+ }
+}

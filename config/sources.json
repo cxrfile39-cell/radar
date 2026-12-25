@@ -1,0 +1,768 @@
+{
+ "sources": [
+  {
+   "id": "tcdc_intl",
+   "name": "疾管署 國際重要疫情",
+   "url": "https://www.cdc.gov.tw/TravelEpidemic/ExportCSV?type=0&fileName=TCDCIntlEpidAll.csv",
+   "lang": "zh",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "type": "tcdc_epi",
+   "opendata": true,
+   "home": "https://data.gov.tw/dataset/10568"
+  },
+  {
+   "id": "tcdc_news",
+   "name": "疾管署 新聞稿",
+   "url": "https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1",
+   "lang": "zh",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "default_country": "TW",
+   "home": "https://www.cdc.gov.tw"
+  },
+  {
+   "id": "who_don",
+   "name": "WHO 疾病爆發消息",
+   "url": "https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30",
+   "lang": "en",
+   "kind": "intl",
+   "radar": [
+    "epidemic"
+   ],
+   "type": "who_don",
+   "opendata": true,
+   "home": "https://www.who.int/emergencies/disease-outbreak-news"
+  },
+  {
+   "id": "who_news",
+   "name": "WHO 新聞",
+   "url": "https://www.who.int/rss-feeds/news-english.xml",
+   "lang": "en",
+   "kind": "intl",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.who.int/news"
+  },
+  {
+   "id": "who_afro",
+   "name": "WHO 非洲區署",
+   "url": "https://www.afro.who.int/rss/featured-news.xml",
+   "lang": "en",
+   "kind": "intl",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.afro.who.int"
+  },
+  {
+   "id": "paho",
+   "name": "泛美衛生組織",
+   "url": "https://www.paho.org/en/rss.xml",
+   "lang": "en",
+   "kind": "intl",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.paho.org/en"
+  },
+  {
+   "id": "paho_es",
+   "name": "泛美衛生組織（西文）",
+   "url": "https://www.paho.org/es/rss.xml",
+   "lang": "es",
+   "kind": "intl",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.paho.org/es"
+  },
+  {
+   "id": "ecdc_upd",
+   "name": "ECDC 疫情更新",
+   "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1310/feed",
+   "lang": "en",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "home": "https://www.ecdc.europa.eu"
+  },
+  {
+   "id": "ecdc_cdtr",
+   "name": "ECDC 每週威脅報告",
+   "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1505/feed",
+   "lang": "en",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "home": "https://www.ecdc.europa.eu"
+  },
+  {
+   "id": "ecdc_risk",
+   "name": "ECDC 風險評估",
+   "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1295/feed",
+   "lang": "en",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "home": "https://www.ecdc.europa.eu"
+  },
+  {
+   "id": "uscdc_travel",
+   "name": "美國 CDC 旅遊警示",
+   "url": "https://wwwnc.cdc.gov/travel/rss/notices.xml",
+   "lang": "en",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "home": "https://wwwnc.cdc.gov/travel/notices",
+   "keep_days": 30
+  },
+  {
+   "id": "eid",
+   "name": "Emerging Infectious Diseases",
+   "url": "https://wwwnc.cdc.gov/eid/rss/ahead-of-print.xml",
+   "lang": "en",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://wwwnc.cdc.gov/eid"
+  },
+  {
+   "id": "cidrap",
+   "name": "CIDRAP",
+   "url": "https://www.cidrap.umn.edu/rss.xml",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.cidrap.umn.edu"
+  },
+  {
+   "id": "hkgov",
+   "name": "香港政府新聞公報",
+   "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+   "lang": "zh",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "HK",
+   "home": "https://www.info.gov.hk"
+  },
+  {
+   "id": "mhlw",
+   "name": "日本厚生勞動省",
+   "url": "https://www.mhlw.go.jp/stf/news.rdf",
+   "lang": "ja",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "JP",
+   "home": "https://www.mhlw.go.jp"
+  },
+  {
+   "id": "kdca",
+   "name": "韓國疾病管理廳",
+   "url": "https://www.korea.kr/rss/dept_kdca.xml",
+   "lang": "ko",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "KR",
+   "home": "https://www.korea.kr"
+  },
+  {
+   "id": "spf",
+   "name": "法國公共衛生署",
+   "url": "https://www.santepubliquefrance.fr/rss/actualites.xml",
+   "lang": "fr",
+   "kind": "official",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "FR",
+   "home": "https://www.santepubliquefrance.fr"
+  },
+  {
+   "id": "aerzteblatt",
+   "name": "Deutsches Ärzteblatt",
+   "url": "https://www.aerzteblatt.de/rss/news.asp",
+   "lang": "de",
+   "kind": "media",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.aerzteblatt.de"
+  },
+  {
+   "id": "agbrasil",
+   "name": "Agência Brasil 健康",
+   "url": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+   "lang": "pt",
+   "kind": "state",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "BR",
+   "home": "https://agenciabrasil.ebc.com.br"
+  },
+  {
+   "id": "bbc_health",
+   "name": "BBC Health",
+   "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+   "lang": "en",
+   "kind": "public",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com/news/health"
+  },
+  {
+   "id": "cna_health",
+   "name": "中央社 生活健康",
+   "url": "https://feeds.feedburner.com/rsscna/lifehealth",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "epidemic"
+   ],
+   "filter": true,
+   "default_country": "TW",
+   "home": "https://www.cna.com.tw"
+  },
+  {
+   "id": "un_en",
+   "name": "聯合國新聞（英文）",
+   "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+   "lang": "en",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/en/"
+  },
+  {
+   "id": "un_zh",
+   "name": "聯合國新聞（中文）",
+   "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+   "lang": "zh",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/zh/"
+  },
+  {
+   "id": "un_ar",
+   "name": "聯合國新聞（阿文）",
+   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
+   "lang": "ar",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/ar/"
+  },
+  {
+   "id": "un_fr",
+   "name": "聯合國新聞（法文）",
+   "url": "https://news.un.org/feed/subscribe/fr/news/all/rss.xml",
+   "lang": "fr",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/fr/"
+  },
+  {
+   "id": "un_es",
+   "name": "聯合國新聞（西文）",
+   "url": "https://news.un.org/feed/subscribe/es/news/all/rss.xml",
+   "lang": "es",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/es/"
+  },
+  {
+   "id": "un_ru",
+   "name": "聯合國新聞（俄文）",
+   "url": "https://news.un.org/feed/subscribe/ru/news/all/rss.xml",
+   "lang": "ru",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/ru/"
+  },
+  {
+   "id": "un_pt",
+   "name": "聯合國新聞（葡文）",
+   "url": "https://news.un.org/feed/subscribe/pt/news/all/rss.xml",
+   "lang": "pt",
+   "kind": "intl",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.un.org/pt/"
+  },
+  {
+   "id": "cna_pol",
+   "name": "中央社 政治",
+   "url": "https://feeds.feedburner.com/rsscna/politics",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.cna.com.tw"
+  },
+  {
+   "id": "cna_int",
+   "name": "中央社 國際",
+   "url": "https://feeds.feedburner.com/rsscna/intworld",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.cna.com.tw"
+  },
+  {
+   "id": "cna_cn",
+   "name": "中央社 兩岸",
+   "url": "https://feeds.feedburner.com/rsscna/mainland",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.cna.com.tw"
+  },
+  {
+   "id": "cna_en",
+   "name": "Focus Taiwan",
+   "url": "https://feeds.feedburner.com/rsscna/engnews",
+   "lang": "en",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://focustaiwan.tw"
+  },
+  {
+   "id": "ltn_world",
+   "name": "自由時報 國際",
+   "url": "https://news.ltn.com.tw/rss/world.xml",
+   "lang": "zh",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.ltn.com.tw"
+  },
+  {
+   "id": "taipeitimes",
+   "name": "Taipei Times",
+   "url": "https://www.taipeitimes.com/xml/index.rss",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.taipeitimes.com"
+  },
+  {
+   "id": "bbc_w",
+   "name": "BBC World",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "lang": "en",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_zh",
+   "name": "BBC 中文",
+   "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_ru",
+   "name": "BBC 俄文",
+   "url": "https://feeds.bbci.co.uk/russian/rss.xml",
+   "lang": "ru",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_uk",
+   "name": "BBC 烏克蘭文",
+   "url": "https://feeds.bbci.co.uk/ukrainian/rss.xml",
+   "lang": "uk",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_ar",
+   "name": "BBC 阿拉伯文",
+   "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+   "lang": "ar",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_es",
+   "name": "BBC 西班牙文",
+   "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+   "lang": "es",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "bbc_pt",
+   "name": "BBC 葡萄牙文",
+   "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+   "lang": "pt",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.bbc.com"
+  },
+  {
+   "id": "aje",
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "lang": "en",
+   "kind": "state",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.aljazeera.com"
+  },
+  {
+   "id": "f24_en",
+   "name": "France 24 英文",
+   "url": "https://www.france24.com/en/rss",
+   "lang": "en",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.france24.com/en/"
+  },
+  {
+   "id": "f24_fr",
+   "name": "France 24 法文",
+   "url": "https://www.france24.com/fr/rss",
+   "lang": "fr",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.france24.com/fr/"
+  },
+  {
+   "id": "f24_ar",
+   "name": "France 24 阿拉伯文",
+   "url": "https://www.france24.com/ar/rss",
+   "lang": "ar",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.france24.com/ar/"
+  },
+  {
+   "id": "f24_es",
+   "name": "France 24 西班牙文",
+   "url": "https://www.france24.com/es/rss",
+   "lang": "es",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.france24.com/es/"
+  },
+  {
+   "id": "dw_en",
+   "name": "DW 英文",
+   "url": "https://rss.dw.com/rdf/rss-en-world",
+   "lang": "en",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.dw.com"
+  },
+  {
+   "id": "dw_zh",
+   "name": "DW 中文",
+   "url": "https://rss.dw.com/rdf/rss-chi-all",
+   "lang": "zh",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.dw.com/zh"
+  },
+  {
+   "id": "tagesschau",
+   "name": "Tagesschau",
+   "url": "https://www.tagesschau.de/infoservices/alle-meldungen-100~rss2.xml",
+   "lang": "de",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.tagesschau.de"
+  },
+  {
+   "id": "nhk",
+   "name": "NHK 國際",
+   "url": "https://www.nhk.or.jp/rss/news/cat6.xml",
+   "lang": "ja",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www3.nhk.or.jp/news/"
+  },
+  {
+   "id": "yna_nk",
+   "name": "韓聯社 北韓",
+   "url": "https://www.yna.co.kr/rss/northkorea.xml",
+   "lang": "ko",
+   "kind": "public",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "default_country": "KP",
+   "home": "https://www.yna.co.kr"
+  },
+  {
+   "id": "yna_int",
+   "name": "韓聯社 國際",
+   "url": "https://www.yna.co.kr/rss/international.xml",
+   "lang": "ko",
+   "kind": "public",
+   "radar": [
+    "epidemic",
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.yna.co.kr"
+  },
+  {
+   "id": "ukrinform",
+   "name": "Ukrinform",
+   "url": "https://www.ukrinform.ua/rss/block-lastnews",
+   "lang": "uk",
+   "kind": "state",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.ukrinform.ua"
+  },
+  {
+   "id": "meduza",
+   "name": "Meduza",
+   "url": "https://meduza.io/rss/all",
+   "lang": "ru",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://meduza.io"
+  },
+  {
+   "id": "tass",
+   "name": "TASS",
+   "url": "https://tass.com/rss/v2.xml",
+   "lang": "en",
+   "kind": "state",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://tass.com"
+  },
+  {
+   "id": "toi",
+   "name": "Times of Israel",
+   "url": "https://www.timesofisrael.com/feed/",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://www.timesofisrael.com"
+  },
+  {
+   "id": "usni",
+   "name": "USNI News",
+   "url": "https://news.usni.org/feed",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "home": "https://news.usni.org"
+  },
+  {
+   "id": "gcaptain",
+   "name": "gCaptain 航運",
+   "url": "https://gcaptain.com/feed/",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "impact": true,
+   "home": "https://gcaptain.com"
+  },
+  {
+   "id": "oilprice",
+   "name": "OilPrice",
+   "url": "https://oilprice.com/rss/main",
+   "lang": "en",
+   "kind": "media",
+   "radar": [
+    "war"
+   ],
+   "filter": true,
+   "impact": true,
+   "home": "https://oilprice.com"
+  }
+ ],
+ "gdelt": {
+  "note": "GDELT 每日主動搜尋：以英文概念查詢各語言新聞",
+  "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+  "queries": {
+   "epidemic": "(outbreak OR epidemic OR \"infectious disease\" OR \"bird flu\" OR measles OR cholera OR dengue OR mpox)",
+   "war": "(airstrike OR missile OR ceasefire OR \"military exercise\" OR shelling OR \"drone attack\" OR sanctions)"
+  },
+  "langs": {
+   "english": "en",
+   "chinese": "zh",
+   "japanese": "ja",
+   "korean": "ko",
+   "russian": "ru",
+   "ukrainian": "uk",
+   "arabic": "ar",
+   "french": "fr",
+   "spanish": "es",
+   "german": "de",
+   "portuguese": "pt"
+  }
+ }
+}
