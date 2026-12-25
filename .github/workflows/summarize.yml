@@ -20,7 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     env:
-      MODEL: Qwen3-4B-Q4_K_M.gguf
+      MODEL: Qwen3-8B-Q4_K_M.gguf
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,15 +31,15 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/llm
-          key: qwen3-4b-q4km-v1
+          key: qwen3-8b-q4km-v1
       - name: 準備模型
         run: |
           mkdir -p ~/llm
-          [ -f ~/llm/$MODEL ] || { curl -fL --retry 3 -o ~/llm/part "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/$MODEL" && mv ~/llm/part ~/llm/$MODEL; }
+          [ -f ~/llm/$MODEL ] || { curl -fL --retry 3 -o ~/llm/part "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/$MODEL" && mv ~/llm/part ~/llm/$MODEL; }
           ls ~/llm/*.whl 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" pip wheel --no-deps -w ~/llm llama-cpp-python==0.3.38
           pip install -r requirements.txt opencc-python-reimplemented==0.1.7 ~/llm/*.whl
       - name: 產生摘要
-        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 8
+        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 12
       - name: 儲存摘要
         run: |
           git config user.name "github-actions[bot]"

@@ -36,7 +36,14 @@ def test_state():
 
 def test_summary_check():
     import summarize as z
-    assert z.check("葉門麻疹造成 111 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا بالحصبة في اليمن")
-    assert z.check("巴西累計 3,379 例 M痘病例，當局呼籲接種疫苗", "Com 3.379 casos de Mpox")
-    assert not z.check("葉門麻疹造成 211 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا")
-    assert not z.check("Ebola outbreak ends in Kenya", "Ebola")
+    ok = [("葉門麻疹造成 111 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا بالحصبة في اليمن", "ar"),
+          ("巴西累計 3379 例 M痘病例，當局呼籲接種疫苗", "Brasil com 3.379 casos de Mpox", "pt"),
+          ("葉門麻疹感染人數超過 1.9 萬人，疫情持續升溫", "اليمن 19 ألفا", "ar")]
+    bad = [("葉門麻疹造成 211 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا في اليمن", "ar"), ("Ebola outbreak ends in Kenya", "Ebola", "es"),
+           ("道瓊指數超越5萬2千點，投資人情緒樂觀", "Dow Jones supera los 50.200 puntos", "es"),
+           ("川普聲稱美國將 soon 得到新的戰機與裝備", "Трамп: США вскоре получат", "ru"),
+           ("法國宣布與德國共同結束禽流感疫情", "La France retrouve son statut", "fr")]
+    for o, s, l in ok:
+        assert not z.check(o, s, l), (o, z.check(o, s, l))
+    for o, s, l in bad:
+        assert z.check(o, s, l), o
