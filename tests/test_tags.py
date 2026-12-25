@@ -25,3 +25,10 @@ def test_all():
 
 def test_level():
     assert [u.level_of(x) for x in ("第一級:注意(Watch)", "第二級:警示(Alert)", "第三級:警告(Warning)", "")] == [1, 2, 3, 0]
+
+
+def test_state():
+    for url, want in (("https://www.presstv.co.uk/a", "IR"), ("https://arabic.news.cn/a", "CN"), ("https://russian.rt.com/a", "RU"),
+                      ("https://sputniknews.jp/a", "RU"), ("https://sputnikglobe.com/a", "RU"), ("https://www.aljazeera.com/a", "QA"),
+                      ("https://www.start.com/a", None), ("https://finance.sina.com.cn/a", None), ("https://breakingnews.cnn.com/", None)):
+        assert u.state_of(url) == want, url

@@ -31,6 +31,28 @@ CFG = load(ROOT / "config/sources.json")
 TOP = load(ROOT / "config/topics.json")
 CTY = load(ROOT / "config/countries.json")
 
+STATE = {d: c for c, ds in load(ROOT / "config/state_media.json")["domains"].items() for d in ds}
+
+
+def state_of(url):
+    """國營媒體回傳國家代碼，其他回傳 None。"""
+    host = (urlsplit(url).hostname or "").lower()
+    parts = host.split(".")
+    for i in range(len(parts) - 1):
+        c = STATE.get(".".join(parts[i:])) or STATE.get(parts[i] + "*")
+        if c:
+            return c
+    # sputniknews.jp、sputnikglobe.com 這類衍生網域
+    return next((c for d, c in STATE.items() if d.endswith("*") and any(p.startswith(d[:-1]) for p in parts[:-1])), None)
+
+
+def mark_state(i):
+    c = state_of(i["url"]) if i["kind"] in ("search", "media", "state") else None
+    if c:
+        i["kind"], i["state"] = "state", c
+    return i
+
+
 # ---------- 多語言關鍵字比對 ----------
 
 
@@ -354,8 +376,8 @@ def search_gdelt():
 
 
 def merge(old, new):
-    prev = {i["id"]: i for i in old}
-    for i in new:
+    prev = {i["id"]: mark_state(i) for i in old}
+    for i in map(mark_state, new):
         o = prev.get(i["id"])
         i["seen"] = o["seen"] if o else iso(NOW)
         if o and not i["date"]:
@@ -396,7 +418,7 @@ def focus(items, days=3, top=12):
             continue
         off = sum(i["kind"] in ("official", "intl") for i in v)
         out.append({"country": c, "tag": t, "count": len(v), "sources": len(srcs), "langs": sorted({i["lang"] for i in v}),
-                    "official": off, "ids": [i["id"] for i in sorted(v, key=lambda i: (i["kind"] not in ("official", "intl"), i["kind"] == "search"))][:12],
+                    "official": off, "state": sum(i["kind"] == "state" for i in v), "ids": [i["id"] for i in sorted(v, key=lambda i: (i["kind"] not in ("official", "intl"), i["kind"] == "search"))][:12],
                     "sections": sorted({s for i in v for s in i.get("sections", [])})})
     out.sort(key=lambda f: (f["sources"] + 3 * min(f["official"], 2), f["count"]), reverse=True)
     # 每個國家最多 3 個焦點，避免版面被單一戰區佔滿

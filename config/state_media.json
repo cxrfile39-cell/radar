@@ -1,0 +1,145 @@
+{
+ "note": "國營或政府控制的媒體，依國家列出網域。包含子網域；結尾 * 表示同名的各國網域。",
+ "domains": {
+  "CN": [
+   "people.com.cn",
+   "people.cn",
+   "xinhuanet.com",
+   "news.cn",
+   "cctv.com",
+   "cctv.cn",
+   "cgtn.com",
+   "chinadaily.com.cn",
+   "globaltimes.cn",
+   "huanqiu.com",
+   "china.com.cn",
+   "china.org.cn",
+   "chinanews.com.cn",
+   "chinanews.com",
+   "ecns.cn",
+   "gmw.cn",
+   "ce.cn",
+   "cri.cn",
+   "cnr.cn",
+   "youth.cn",
+   "81.cn",
+   "qstheory.cn",
+   "stdaily.com",
+   "thepaper.cn",
+   "takungpao.com",
+   "wenweipo.com"
+  ],
+  "RU": [
+   "rt.com",
+   "ria.ru",
+   "tass.com",
+   "tass.ru",
+   "rg.ru",
+   "vesti.ru",
+   "smotrim.ru",
+   "tvzvezda.ru",
+   "ukraina.ru",
+   "inosmi.ru",
+   "1prime.ru",
+   "radiosputnik.ru",
+   "noticiaslatam.lat",
+   "sputnik*"
+  ],
+  "IR": [
+   "presstv*",
+   "irna.ir",
+   "tasnimnews.com",
+   "tasnimnews.ir",
+   "farsnews.ir",
+   "farsnews.com",
+   "mehrnews.com",
+   "irib.ir",
+   "iribnews.ir",
+   "parstoday.ir",
+   "parstoday.com",
+   "alalam.ir",
+   "alalamtv.net",
+   "hispantv.com",
+   "tehrantimes.com"
+  ],
+  "KP": [
+   "kcna.kp",
+   "rodong.rep.kp",
+   "kcna.co.jp"
+  ],
+  "TR": [
+   "aa.com.tr",
+   "trtworld.com",
+   "trthaber.com",
+   "trt.net.tr",
+   "trtarabi.com"
+  ],
+  "QA": [
+   "aljazeera.com",
+   "aljazeera.net",
+   "qna.org.qa"
+  ],
+  "SA": [
+   "spa.gov.sa"
+  ],
+  "AE": [
+   "wam.ae",
+   "albayan.ae",
+   "emaratalyoum.com"
+  ],
+  "KW": [
+   "kuna.net.kw"
+  ],
+  "EG": [
+   "ahram.org.eg",
+   "sis.gov.eg",
+   "mena.org.eg"
+  ],
+  "SY": [
+   "sana.sy"
+  ],
+  "VN": [
+   "vietnamplus.vn",
+   "nhandan.vn",
+   "vov.vn",
+   "vtv.vn",
+   "baochinhphu.vn",
+   "qdnd.vn"
+  ],
+  "BY": [
+   "belta.by",
+   "sb.by"
+  ],
+  "CU": [
+   "granma.cu",
+   "prensa-latina.cu",
+   "cubadebate.cu"
+  ],
+  "VE": [
+   "telesurtv.net",
+   "telesurenglish.net",
+   "vtv.gob.ve"
+  ],
+  "KZ": [
+   "inform.kz"
+  ],
+  "AZ": [
+   "azertag.az"
+  ],
+  "UA": [
+   "ukrinform.ua",
+   "ukrinform.net",
+   "ukrinform.com",
+   "ukrinform.es",
+   "ukrinform.de",
+   "armyinform.com.ua"
+  ],
+  "BR": [
+   "agenciabrasil.ebc.com.br"
+  ],
+  "IN": [
+   "ddnews.gov.in",
+   "newsonair.gov.in"
+  ]
+ }
+}

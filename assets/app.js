@@ -15,7 +15,7 @@ let L,D,TW,ST,MAP,tags,sel="";
 function itemHTML(i){
   const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
   return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>
-  <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
+  <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
 
 function stamp(){
   if(!D){$("#stamp").textContent="尚無資料，第一次自動更新完成後就會顯示。";return}
@@ -53,16 +53,16 @@ function pick(c,scroll){
 
 function focusList(){
   const by=Object.fromEntries(D.items.map(i=>[i.id,i]));
-  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
+  $("#focus").innerHTML=D.focus.length?D.focus.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}${f.state?`，${f.state} 則國營媒體`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`}
 
 const F={q:"",tag:"",lang:"",kind:"",sec:"",country:"",n:25};
 function list(reset){
   if(reset)F.n=25;
   const q=F.q.trim().toLowerCase();
   const hit=D.items.filter(i=>(!F.tag||i.tags.includes(F.tag))&&(!F.lang||i.lang===F.lang)&&(!F.country||i.countries.includes(F.country))
-    &&(!F.kind||(F.kind==="off"?["official","intl"].includes(i.kind):!["official","intl"].includes(i.kind)))
+    &&(!F.kind||(F.kind==="state"?i.kind==="state":F.kind==="nostate"?i.kind!=="state":F.kind==="off"?["official","intl"].includes(i.kind):!["official","intl"].includes(i.kind)))
     &&(!F.sec||(page==="war"?i.sections.includes(F.sec):F.sec==="tw"?i.countries.includes("TW"):!i.countries.includes("TW")))
-    &&(!q||(i.title+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()).toLowerCase().includes(q)));
+    &&(!q||(i.title+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()+(i.state?"國營媒體"+L.countries[i.state]:"")).toLowerCase().includes(q)));
   $("#count").innerHTML=`${hit.length} 則${F.country?`，只看${esc(L.countries[F.country])} <button class="chip" id="clr">取消</button>`:""}`;
   const x=$("#clr");if(x)x.onclick=()=>{F.country="";list(true)};
   $("#list").innerHTML=hit.length?hit.slice(0,F.n).map(itemHTML).join(""):`<li class="empty">沒有符合的消息，請放寬篩選條件。</li>`;
@@ -72,7 +72,8 @@ function filters(){
   const o=(n,v,l)=>`<option value="${v}">${esc(l)}${n?`（${n}）`:""}</option>`;
   $("#ftag").innerHTML=o(0,"",page==="war"?"所有議題":"所有疾病")+cnt("tags").map(([t,n])=>o(n,t,tags[t])).join("");
   $("#flang").innerHTML=o(0,"","所有語言")+cnt("lang").map(([t,n])=>o(n,t,LANG[t])).join("");
-  $("#fkind").innerHTML=o(0,"","官方與媒體")+o(0,"off","只看官方")+o(0,"med","只看媒體");
+  $("#fkind").innerHTML=o(0,"","官方與媒體")+o(0,"off","只看官方")+o(0,"med","只看媒體")+o(0,"state","只看國營媒體")+o(0,"nostate","排除國營媒體");
+  for(const[k,id]of[["tag","ftag"],["lang","flang"],["kind","fkind"]]){const el=$("#"+id);el.value=F[k];if(el.selectedIndex<0){F[k]="";el.value=""}}
   for(const[k,id]of[["tag","ftag"],["lang","flang"],["kind","fkind"]])$("#"+id).onchange=e=>{F[k]=e.target.value;list(true)};
   let t;$("#fq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value;list(true)},150)};
   const secs=page==="war"?{"":"全部",...SEC}:{"":"全部",tw:"台灣",intl:"國際"};
@@ -99,7 +100,8 @@ function chart(id,title,desc,pack,series,unit,bars){
   svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=()=>{cur.setAttribute("visibility","hidden");$(".tip",el).textContent=read(n-1)}}
 
 function taiwan(){
-  if(!TW?.dengue&&!TW?.ili&&!TW?.ev){$(".charts").outerHTML=`<p class="empty">自動更新目前連不上疾管署的統計主機，因此沒有圖表。請直接查看 <a href="https://nidss.cdc.gov.tw" target="_blank" rel="noopener noreferrer">傳染病統計資料查詢系統</a>。</p>`;return}
+  $(".charts").innerHTML='<div class="chart" id="c1"></div><div class="chart" id="c2"></div><div class="chart" id="c3"></div>';
+  if(!TW?.dengue&&!TW?.ili&&!TW?.ev){$(".charts").innerHTML=`<p class="empty">自動更新目前連不上疾管署的統計主機，因此沒有圖表。請直接查看 <a href="https://nidss.cdc.gov.tw" target="_blank" rel="noopener noreferrer">傳染病統計資料查詢系統</a>。</p>`;return}
   const u=k=>TW?.[k]?`資料抓取於 ${ymd(TW[k].updated)}`:"";
   const d=TW?.dengue,cz=v=>v.map(([n,c])=>`${esc(n)} ${c} 例`).join("、");
   chart("c1","登革熱確定病例",`每週病例數，依發病日。最近幾週會因通報延遲而偏低。${u("dengue")}`,d,d&&[{n:"本土",v:d.data.local},{n:"境外移入",v:d.data.imported}],"例",true);
@@ -112,7 +114,10 @@ function sources(){
   $("#srcs").innerHTML=`<table><tr><th>來源</th><th>語言</th><th>本次結果</th></tr>${s.map(x=>`<tr><td><a href="${url(x.home)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></td><td>${LANG[x.lang]||""}</td><td>${x.ok?`讀到 ${x.read}，採用 ${x.kept}`:`<span class="bad">失敗：${esc(x.error)}</span>${x.last_ok?`<br>上次成功 ${day(x.last_ok)}`:""}`}</td></tr>`).join("")}</table>`}
 
 async function radar(){
-  [L,D,TW,ST,MAP]=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),opt("assets/map.json")]);
+  const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json")]);
+  const again=!!D;if(again&&!(n[0]&&n[1]&&n[4]))return; // 重新整理失敗就保留畫面上的資料
+  const open=again?[...document.querySelectorAll("#focus details[open] b")].map(b=>b.textContent):[],y=scrollY;
+  [L,D,TW,ST,MAP]=n;counts={};levels={};
   stamp();if(!D||!L||!MAP)return;
   tags=page==="war"?L.war:L.diseases;
   const since=Date.now()-6048e5;D.items.forEach(i=>{if(Date.parse(i.date)>since)i.countries.forEach(c=>counts[c]=(counts[c]||0)+1)});
@@ -122,7 +127,8 @@ async function radar(){
   $("#country").onchange=e=>pick(e.target.value);
   $("#views").onclick=e=>{const b=e.target.closest("button");if(b)drawMap(b.dataset.v)};
   $("#map").onclick=e=>{const c=e.target.dataset?.c;if(c)pick(c,true)};
-  drawMap();pick("");focusList();filters();list();sources();if(page==="epidemic")taiwan()}
+  drawMap($("#map").dataset.v||"全球");pick(has.has(sel)||page==="epidemic"?sel:"");focusList();filters();list();sources();if(page==="epidemic")taiwan();
+  if(again){document.querySelectorAll("#focus details").forEach(d=>d.open=open.includes($("b",d).textContent));scrollTo(0,y)}}
 
 async function home(){
   const[l,e,w,s]=await Promise.all(["labels","epidemic","war","status"].map(f=>opt(`data/${f}.json`)));L=l;
@@ -144,4 +150,26 @@ if(btn){
     dlg.showModal()};
   $("button",dlg).onclick=()=>dlg.close()}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-page==="home"?home():radar();
+const show=()=>page==="home"?home():radar();
+
+// 從背景切回來時自動檢查：有新資料就換上，網站改版就重新載入
+let shown,code,last=Date.now(),busy=false;
+const text=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f);return r.text()};
+const files=()=>Promise.all([text("assets/app.js"),text("assets/style.css"),text(location.pathname)]).then(a=>a.join("\n")).catch(()=>null);
+async function check(){
+  if(busy||document.hidden)return;busy=true;last=Date.now();
+  try{
+    document.querySelectorAll("time").forEach(t=>t.textContent=when(t.dateTime));
+    const[s,c]=await Promise.all([opt("data/status.json"),files()]);
+    if(c&&code&&c!==code){location.reload();return}
+    code=code||c;
+    if(s&&s.updated!==shown){await show();shown=s.updated}
+    else if(D)stamp();
+  }finally{busy=false}}
+// 剛切回來時手機網路可能還沒接上，所以幾秒後再確認一次
+const resume=()=>{if(!document.hidden&&Date.now()-last>5000){check();setTimeout(check,6000)}};
+document.addEventListener("visibilitychange",resume);
+addEventListener("pageshow",e=>{if(e.persisted)resume()});
+addEventListener("online",()=>check());
+setInterval(()=>{if(Date.now()-last>9e5)check()},6e4); // 一直開著時每 15 分鐘檢查
+Promise.all([opt("data/status.json"),files(),show()]).then(([s,c])=>{shown=s?.updated;code=c});
