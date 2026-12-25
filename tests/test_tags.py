@@ -32,3 +32,11 @@ def test_state():
                       ("https://sputniknews.jp/a", "RU"), ("https://sputnikglobe.com/a", "RU"), ("https://www.aljazeera.com/a", "QA"),
                       ("https://www.start.com/a", None), ("https://finance.sina.com.cn/a", None), ("https://breakingnews.cnn.com/", None)):
         assert u.state_of(url) == want, url
+
+
+def test_summary_check():
+    import summarize as z
+    assert z.check("葉門麻疹造成 111 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا بالحصبة في اليمن")
+    assert z.check("巴西累計 3,379 例 M痘病例，當局呼籲接種疫苗", "Com 3.379 casos de Mpox")
+    assert not z.check("葉門麻疹造成 211 名兒童死亡，感染人數持續上升", "وفاة 111 طفلا")
+    assert not z.check("Ebola outbreak ends in Kenya", "Ebola")

@@ -1,0 +1,58 @@
+name: 外語新聞中文摘要
+on:
+  workflow_run:
+    workflows: [每日更新與發布]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: radar-summary
+  cancel-in-progress: false
+jobs:
+  summarize:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      MODEL: Qwen3-4B-Q4_K_M.gguf
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v6
+        with:
+          path: ~/llm
+          key: qwen3-4b-q4km-v1
+      - name: 準備模型
+        run: |
+          mkdir -p ~/llm
+          [ -f ~/llm/$MODEL ] || { curl -fL --retry 3 -o ~/llm/part "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/$MODEL" && mv ~/llm/part ~/llm/$MODEL; }
+          ls ~/llm/*.whl 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" pip wheel --no-deps -w ~/llm llama-cpp-python==0.3.38
+          pip install -r requirements.txt opencc-python-reimplemented==0.1.7 ~/llm/*.whl
+      - name: 產生摘要
+        run: python -u scripts/summarize.py --model ~/llm/$MODEL --minutes 75
+      - name: 儲存摘要
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/summaries.json
+          git diff --cached --quiet || git commit -m "外語新聞摘要 $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          mkdir _site
+          cp -r *.html sw.js manifest.webmanifest assets data _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

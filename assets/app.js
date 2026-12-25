@@ -10,11 +10,11 @@ const opt=f=>get(f).catch(()=>null);
 const when=d=>{const h=(Date.now()-new Date(d))/36e5;return h<1?"剛剛":h<24?`${Math.floor(h)} 小時前`:`${Math.floor(h/24)} 天前`};
 const day=d=>new Date(d).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 const ymd=d=>new Date(d).toLocaleDateString("zh-TW",{timeZone:"Asia/Taipei"});
-let L,D,TW,ST,MAP,tags,sel="";
+let L,D,TW,ST,MAP,SUM={},tags,sel="";
 
 function itemHTML(i){
   const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
-  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>
+  return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum">${esc(SUM[i.id][0])}<small>${SUM[i.id][1]?"AI 摘要":"AI 譯自標題"}</small></p>`:""}
   <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
 
 function stamp(){
@@ -62,7 +62,7 @@ function list(reset){
   const hit=D.items.filter(i=>(!F.tag||i.tags.includes(F.tag))&&(!F.lang||i.lang===F.lang)&&(!F.country||i.countries.includes(F.country))
     &&(!F.kind||(F.kind==="state"?i.kind==="state":F.kind==="nostate"?i.kind!=="state":F.kind==="off"?["official","intl"].includes(i.kind):!["official","intl"].includes(i.kind)))
     &&(!F.sec||(page==="war"?i.sections.includes(F.sec):F.sec==="tw"?i.countries.includes("TW"):!i.countries.includes("TW")))
-    &&(!q||(i.title+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()+(i.state?"國營媒體"+L.countries[i.state]:"")).toLowerCase().includes(q)));
+    &&(!q||(i.title+(SUM[i.id]?.[0]||"")+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()+(i.state?"國營媒體"+L.countries[i.state]:"")).toLowerCase().includes(q)));
   $("#count").innerHTML=`${hit.length} 則${F.country?`，只看${esc(L.countries[F.country])} <button class="chip" id="clr">取消</button>`:""}`;
   const x=$("#clr");if(x)x.onclick=()=>{F.country="";list(true)};
   $("#list").innerHTML=hit.length?hit.slice(0,F.n).map(itemHTML).join(""):`<li class="empty">沒有符合的消息，請放寬篩選條件。</li>`;
@@ -114,10 +114,10 @@ function sources(){
   $("#srcs").innerHTML=`<table><tr><th>來源</th><th>語言</th><th>本次結果</th></tr>${s.map(x=>`<tr><td><a href="${url(x.home)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></td><td>${LANG[x.lang]||""}</td><td>${x.ok?`讀到 ${x.read}，採用 ${x.kept}`:`<span class="bad">失敗：${esc(x.error)}</span>${x.last_ok?`<br>上次成功 ${day(x.last_ok)}`:""}`}</td></tr>`).join("")}</table>`}
 
 async function radar(){
-  const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json")]);
+  const n=await Promise.all([opt("data/labels.json"),opt(`data/${page}.json`),page==="epidemic"?opt("data/taiwan.json"):null,opt("data/status.json"),MAP||opt("assets/map.json"),opt("data/summaries.json")]);
   const again=!!D;if(again&&!(n[0]&&n[1]&&n[4]))return; // 重新整理失敗就保留畫面上的資料
   const open=again?[...document.querySelectorAll("#focus details[open] b")].map(b=>b.textContent):[],y=scrollY;
-  [L,D,TW,ST,MAP]=n;counts={};levels={};
+  [L,D,TW,ST,MAP]=n;SUM=n[5]?.items||SUM;counts={};levels={};
   stamp();if(!D||!L||!MAP)return;
   tags=page==="war"?L.war:L.diseases;
   const since=Date.now()-6048e5;D.items.forEach(i=>{if(Date.parse(i.date)>since)i.countries.forEach(c=>counts[c]=(counts[c]||0)+1)});
@@ -161,14 +161,15 @@ const show=()=>page==="home"?home():radar();
 let shown,code,last=Date.now(),busy=false;
 const text=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f);return r.text()};
 const files=()=>Promise.all([text("assets/app.js"),text("assets/style.css"),text(location.pathname)]).then(a=>a.join("\n")).catch(()=>null);
+const version=()=>Promise.all([opt("data/status.json"),opt("data/summaries.json")]).then(([a,b])=>a&&a.updated+(b?.updated||""));
 async function check(){
   if(busy||document.hidden)return;busy=true;last=Date.now();
   try{
     document.querySelectorAll("time").forEach(t=>t.textContent=when(t.dateTime));
-    const[s,c]=await Promise.all([opt("data/status.json"),files()]);
+    const[s,c]=await Promise.all([version(),files()]);
     if(c&&code&&c!==code){location.reload();return}
     code=code||c;
-    if(s&&s.updated!==shown){await show();shown=s.updated}
+    if(s&&s!==shown){await show();shown=s}
     else if(D)stamp();
   }finally{busy=false}}
 // 剛切回來時手機網路可能還沒接上，所以幾秒後再確認一次
@@ -177,4 +178,4 @@ document.addEventListener("visibilitychange",resume);
 addEventListener("pageshow",e=>{if(e.persisted)resume()});
 addEventListener("online",()=>check());
 setInterval(()=>{if(Date.now()-last>9e5)check()},6e4); // 一直開著時每 15 分鐘檢查
-Promise.all([opt("data/status.json"),files(),show()]).then(([s,c])=>{shown=s?.updated;code=c});
+Promise.all([version(),files(),show()]).then(([s,c])=>{shown=s;code=c});
