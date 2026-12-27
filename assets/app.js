@@ -47,29 +47,34 @@ function pick(c,scroll){
     const a=Object.values(g).sort((a,b)=>(!!a.global-!!b.global)||b.level-a.level);
     h+=!TW?.advisories?`<p class="empty">旅遊疫情等級暫時讀不到，請直接查詢疾管署。</p>`:a.length?a.map(x=>`<div class="adv"><span class="lv v${x.level}">第 ${x.level} 級</span><span>${esc(x.disease)}${x.global?"（全球）":x.ds.length?`（${esc(x.ds.join("、"))}）`:""}</span><small>${ymd(x.date)} 發布</small></div>`).join(""):`<p class="empty">目前沒有查到疾管署旅遊疫情建議。這不代表沒有風險。</p>`}
   const m=D.items.filter(i=>i.countries.includes(c));
-  h+=m.length?`<ul>${m.slice(0,8).map(itemHTML).join("")}</ul>${m.length>8?`<button class="more" id="all">在下方列出全部 ${m.length} 則</button>`:""}`:`<p class="empty">近 14 天沒有${esc(L.countries[c])}的相關消息。</p>`;
-  box.innerHTML=h;const al=$("#all");if(al)al.onclick=()=>{F.country=c;list(true);$("#news").scrollIntoView()};
+  h+=m.length?`<ul>${m.slice(0,8).map(itemHTML).join("")}</ul>${m.length>8?`<button class="more" id="all">在下方列出全部 ${m.length} 則</button>`:""}`:`<p class="empty">目前沒有${esc(L.countries[c])}的相關消息。</p>`;
+  box.innerHTML=h;const al=$("#all");if(al)al.onclick=()=>{if(!inRegion([c]))setRegion("全球");F.country=c;list(true);$("#news").scrollIntoView()};
   if(scroll)$("#lookup").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 
-let allFocus=false;
+// 地區按鈕同時決定地圖範圍、今日焦點和全部消息；空字串代表全球
+const region=()=>{const v=$("#map").dataset.v;return v==="全球"?"":v},inRegion=cs=>!region()||cs.some(c=>MAP.reg[c]===region());
+let focusN=5;
 function focusList(){
   const by=Object.fromEntries(D.items.map(i=>[i.id,i]));
-  const few=allFocus?D.focus:D.focus.slice(0,5);
-  $("#focus").innerHTML=few.length?few.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}${f.state?`，${f.state} 則國營媒體`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">近 3 天沒有兩個以上來源同時報導的主題。</p>`;
-  if(D.focus.length>few.length){$("#focus").insertAdjacentHTML("beforeend",`<button class="more">再看 ${D.focus.length-few.length} 個焦點</button>`);$("#focus>.more").onclick=()=>{const o=[...document.querySelectorAll("#focus details")].map(d=>d.open);allFocus=true;focusList();document.querySelectorAll("#focus details").forEach((d,i)=>d.open=!!o[i])}}}
+  const hit=D.focus.filter(f=>inRegion([f.country,...f.with||[]])),few=hit.slice(0,focusN);
+  $("#focusbox h2").textContent=region()?`今日焦點：${region()}`:"今日焦點";
+  $("#focus").innerHTML=few.length?few.map(f=>`<details class="f"><summary><b>${esc([f.country,...f.with||[]].map(c=>L.countries[c]).join("、"))}：${esc(tags[f.tag])}</b><span>${f.sources} 個來源、${f.count} 則、${f.langs.length} 種語言${f.official?`，含 ${f.official} 則官方`:""}${f.state?`，${f.state} 則國營媒體`:""}</span></summary><ul>${f.ids.map(x=>by[x]).filter(Boolean).map(itemHTML).join("")}</ul></details>`).join(""):`<p class="empty">${region()||""}近 3 天沒有兩個以上來源同時報導的主題。</p>`;
+  if(hit.length>few.length){$("#focus").insertAdjacentHTML("beforeend",`<button class="more">再看 ${Math.min(10,hit.length-few.length)} 個焦點</button>`);$("#focus>.more").onclick=()=>{const o=[...document.querySelectorAll("#focus details")].map(d=>d.open);focusN+=10;focusList();document.querySelectorAll("#focus details").forEach((d,i)=>d.open=!!o[i])}}}
 
 const F={q:"",tag:"",lang:"",kind:"",sec:"",country:"",n:25};
 function list(reset){
   if(reset)F.n=25;
   const q=F.q.trim().toLowerCase();
-  const hit=D.items.filter(i=>(!F.tag||i.tags.includes(F.tag))&&(!F.lang||i.lang===F.lang)&&(!F.country||i.countries.includes(F.country))
+  const hit=D.items.filter(i=>inRegion(i.countries)&&(!F.tag||i.tags.includes(F.tag))&&(!F.lang||i.lang===F.lang)&&(!F.country||i.countries.includes(F.country))
     &&(!F.kind||(F.kind==="state"?i.kind==="state":F.kind==="nostate"?i.kind!=="state":F.kind==="off"?["official","intl"].includes(i.kind):!["official","intl"].includes(i.kind)))
     &&(!F.sec||(page==="war"?i.sections.includes(F.sec):F.sec==="tw"?i.countries.includes("TW"):!i.countries.includes("TW")))
     &&(!q||(i.title+(SUM[i.id]?.[0]||"")+i.name+i.countries.map(c=>L.countries[c]).join()+i.tags.map(t=>tags[t]).join()+(i.state?"國營媒體"+L.countries[i.state]:"")).toLowerCase().includes(q)));
-  $("#count").innerHTML=`${hit.length} 則${F.country?`，只看${esc(L.countries[F.country])} <button class="chip" id="clr">取消</button>`:""}`;
+  $("#count").innerHTML=`${hit.length} 則${region()?`，地區：${region()} <button class="chip" id="clrr">看全球</button>`:""}${F.country?`，只看${esc(L.countries[F.country])} <button class="chip" id="clr">取消</button>`:""}`;
+  const xr=$("#clrr");if(xr)xr.onclick=()=>setRegion("全球");
   const x=$("#clr");if(x)x.onclick=()=>{F.country="";list(true)};
   $("#list").innerHTML=hit.length?hit.slice(0,F.n).map(itemHTML).join(""):`<li class="empty">沒有符合的消息，請放寬篩選條件。</li>`;
   $("#more").hidden=hit.length<=F.n}
+function setRegion(v){drawMap(v);focusN=5;focusList();list(true)}
 function filters(){
   const cnt=k=>{const o={};D.items.forEach(i=>[].concat(i[k]).forEach(v=>o[v]=(o[v]||0)+1));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const o=(n,v,l)=>`<option value="${v}">${esc(l)}${n?`（${n}）`:""}</option>`;
@@ -130,7 +135,7 @@ counts={};levels={};
   const has=new Set([...Object.keys(levels),...D.items.flatMap(i=>i.countries)]);
   $("#country").innerHTML=`<option value="">選擇國家或地區</option>`+Object.entries(L.countries).filter(([c])=>page==="epidemic"||has.has(c)).sort((a,b)=>(counts[b[0]]||0)-(counts[a[0]]||0)||a[1].localeCompare(b[1],"zh-Hant")).map(([c,n])=>`<option value="${c}">${esc(n)}${counts[c]?`（近 7 天 ${counts[c]} 則）`:""}</option>`).join("");
   $("#country").onchange=e=>pick(e.target.value);
-  $("#views").onclick=e=>{const b=e.target.closest("button");if(b)drawMap(b.dataset.v)};
+  $("#views").onclick=e=>{const b=e.target.closest("button");if(b)setRegion(b.dataset.v)};
   $("#map").onclick=e=>{const c=e.target.dataset?.c;if(c)pick(c,true)};
   drawMap($("#map").dataset.v||"全球");pick(has.has(sel)||page==="epidemic"?sel:"");focusList();filters();list();sources();if(page==="epidemic")taiwan();
   if(again){document.querySelectorAll("#focus details").forEach(d=>d.open=open.includes($("b",d).textContent));scrollTo(0,y)}}

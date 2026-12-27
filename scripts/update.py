@@ -398,10 +398,15 @@ def merge(old, new):
         titles[k] = i
         out.append(i)
     out.sort(key=lambda x: x["date"], reverse=True)
-    return out[:MAX_ITEMS]
+    # 超過上限時先捨棄最舊的搜尋結果，固定來源（官方與媒體）仍留滿 14 天
+    over = len(out) - MAX_ITEMS
+    if over > 0:
+        drop = {i["id"] for i in [i for i in reversed(out) if i["kind"] == "search"][:over]}
+        out = [i for i in out if i["id"] not in drop][:MAX_ITEMS]
+    return out
 
 
-def focus(items, days=3, top=12):
+def focus(items, days=3, top=80):
     """同一國家＋同一主題的報導合併成一個焦點，依不同來源數排序。"""
     since, g = iso(NOW - timedelta(days=days)), defaultdict(list)
     for i in items:

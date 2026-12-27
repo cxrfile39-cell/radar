@@ -112,7 +112,7 @@ def main(llm, minutes, limit):
     docs = {r: u.load(u.DATA / f"{r}.json", {}) or {} for r in ("epidemic", "war")}
     items, prio = {}, {}
     for r, d in docs.items():
-        focus = {x for f in d.get("focus", []) for x in f["ids"]}
+        focus = {x for f in d.get("focus", [])[:12] for x in f["ids"]}
         for i in d.get("items", []):
             if r == "war" and i["id"] not in focus:
                 continue
