@@ -78,3 +78,4 @@ main>section{scroll-margin-top:14px}
 body:has(.toc){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 #srcs td:nth-child(2),#srcs th:nth-child(2){white-space:nowrap}
 .upmsg{font-size:14px;font-weight:600;margin-top:6px}.upmsg:empty{display:none}.a2hs:disabled{opacity:.6}
+.mlab{fill:var(--ink);stroke:var(--card);paint-order:stroke;stroke-linejoin:round;text-anchor:middle;font-weight:600;pointer-events:none}.mlab.on{font-weight:800;fill:var(--accent)}

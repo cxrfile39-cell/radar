@@ -25,16 +25,36 @@ function stamp(){
 
 const VIEW={"全球":[0,0,960,470],"亞太":[640,95,300,235],"中東歐洲":[430,35,240,188],"非洲":[400,150,260,204],"美洲":[90,40,360,400]};
 let counts={},levels={};
+// 國名：字在螢幕上固定約 11px，依重要性一個個放，會重疊的就不放；放大地區後會出現更多
+const SHORTN={CD:"剛果民主",CG:"剛果",AE:"阿聯",CF:"中非",SA:"沙烏地",BA:"波赫",DO:"多明尼加",PG:"巴紐",GQ:"赤道幾內亞",MK:"北馬其頓",TT:"千里達"};
+function mapLabels(b){
+  const px=($("#map").clientWidth||390)/b[2],fs=(innerWidth<600?11:12)/px,mx=Math.max(1,...Object.values(counts)),box=[],out=[];
+  const score=c=>(c===sel?1e6:0)+(c==="TW"?1e5:0)+(page==="war"?(counts[c]||0):(levels[c]||0)*20+(counts[c]||0));
+  const free=(x,y,w)=>x>b[0]&&x+w<b[0]+b[2]&&y>b[1]&&y+fs*1.15<b[1]+b[3]&&!box.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+fs*1.15>r[1]);
+  const all=Object.keys(MAP.pts).filter(c=>score(c)>0||(b[2]<900&&MAP.shapes.some(s=>s.c===c))).sort((a,c)=>score(c)-score(a));
+  const cap=innerWidth<600&&b[2]>900?20:99,dots=page==="war"?Object.keys(counts).filter(c=>MAP.pts[c]).map(c=>[c,...MAP.pts[c],radius(counts[c],mx,b)*.8]).filter(d=>d[3]>fs*.45):[];
+  const clear=(c,x,y,w,h)=>!dots.some(d=>d[0]!==c&&x<d[1]+d[3]&&x+w>d[1]-d[3]&&y<d[2]+d[3]&&y+h>d[2]-d[3]);
+  for(const c of all){
+    if(out.length>=cap)break;
+    const[x,y]=MAP.pts[c],n=SHORTN[c]||L.countries[c];if(!n)continue;
+    const w=fs*(n.length+.3),h=fs*1.15,r=page==="war"&&counts[c]?radius(counts[c],mx,b):0;
+    // 先放正中央（有圓點時放下方），不行再試上、右、左
+    const tries=r?[[x-w/2,y+r],[x-w/2,y-r-h],[x+r,y-h/2],[x-r-w,y-h/2]]:[[x-w/2,y-h/2],[x-w/2,y+fs*.4],[x+fs*.5,y-h/2],[x-fs*.5-w,y-h/2]];
+    const t=tries.find(([tx,ty])=>free(tx,ty,w)&&clear(c,tx,ty,w,h));if(!t)continue;
+    box.push([t[0],t[1],w,h]);
+    out.push(`<text class="mlab${c===sel?" on":""}" x="${(t[0]+w/2).toFixed(1)}" y="${(t[1]+fs*.95).toFixed(1)}" font-size="${fs.toFixed(2)}" stroke-width="${(fs*.26).toFixed(2)}">${esc(n)}</text>`)}
+  return out.join("")}
+const radius=(n,mx,b)=>{const k=b[2]/960,narrow=innerWidth<600&&k===1;return Math.max(3.5,Math.sqrt(n/mx)*26)*Math.sqrt(k)*(narrow?1.25:1)};
 function drawMap(v="全球"){
   const b=VIEW[v],k=b[2]/960,narrow=innerWidth<600&&v==="全球"?1.7:1;
   const shapes=MAP.shapes.map(s=>`<path class="shape v${page==="epidemic"&&levels[s.c]||0}${s.c&&s.c===sel?" sel":""}" data-c="${s.c}" d="${s.d}"><title>${esc(L.countries[s.c]||"")}</title></path>`).join("");
   const mx=Math.max(1,...Object.values(counts));
   // 疫情地圖：小島國畫不出形狀，補一個點；戰情地圖：點面積代表報導數
   const have=new Set(MAP.shapes.map(s=>s.c));
-  const dots=(page==="war"?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>[c,Math.max(3.5,Math.sqrt(n/mx)*26)*Math.sqrt(k)*(narrow>1?1.25:1),""])
+  const dots=(page==="war"?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>[c,radius(n,mx,b),""])
     :Object.entries(levels).filter(([c])=>!have.has(c)).map(([c,l])=>[c,3.2*k*narrow+1,"v"+l]))
     .filter(([c])=>MAP.pts[c]).map(([c,r,cl])=>`<circle class="${cl?"shape "+cl:"dot"}${c===sel?" sel":""}" data-c="${c}" cx="${MAP.pts[c][0]}" cy="${MAP.pts[c][1]}" r="${r.toFixed(1)}"><title>${esc(L.countries[c])}${counts[c]?"："+counts[c]+" 則":""}</title></circle>`).join("");
-  $("#map").innerHTML=`<svg viewBox="${b.join(" ")}" role="img" aria-label="${page==="war"?"近 7 天各國衝突報導數量地圖":"疾管署旅遊疫情建議等級地圖"}，也可用下方選單選擇國家">${shapes}${dots}</svg>`;
+  $("#map").innerHTML=`<svg viewBox="${b.join(" ")}" role="img" aria-label="${page==="war"?"近 7 天各國衝突報導數量地圖":"疾管署旅遊疫情建議等級地圖"}，也可用下方選單選擇國家">${shapes}${dots}${mapLabels(b)}</svg>`;
   $("#map").dataset.v=v;
   $("#views").innerHTML=Object.keys(VIEW).map(n=>`<button class="chip" aria-pressed="${n===v}" data-v="${n}">${n}</button>`).join("")}
 
@@ -74,6 +94,7 @@ function list(reset){
   const x=$("#clr");if(x)x.onclick=()=>{F.country="";list(true)};
   $("#list").innerHTML=hit.length?hit.slice(0,F.n).map(itemHTML).join(""):`<li class="empty">沒有符合的消息，請放寬篩選條件。</li>`;
   $("#more").hidden=hit.length<=F.n}
+let mapW=innerWidth;addEventListener("resize",()=>{if(innerWidth!==mapW&&D&&MAP){mapW=innerWidth;drawMap($("#map").dataset.v)}});
 function setRegion(v){drawMap(v);focusN=5;focusList();list(true)}
 function filters(){
   const cnt=k=>{const o={};D.items.forEach(i=>[].concat(i[k]).forEach(v=>o[v]=(o[v]||0)+1));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
