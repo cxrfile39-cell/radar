@@ -20,8 +20,8 @@ function itemHTML(i){
 function stamp(){
   if(!D){$("#stamp").textContent="尚無資料，第一次自動更新完成後就會顯示。";return}
   const s=(ST?.sources||[]).filter(x=>x.radar.includes(page)),ok=s.filter(x=>x.ok).length;
-  const old=Date.now()-Date.parse(D.updated)>1296e5;
-  $("#stamp").innerHTML=`${day(D.updated)} 更新，${s.length} 個來源中 ${ok} 個成功。<a href="#sources">查看來源狀態</a>${old?'<br><span class="bad">資料已超過 36 小時沒有更新，請留意時效。</span>':""}`}
+  const old=Date.now()-Date.parse(D.updated)>864e5;
+  $("#stamp").innerHTML=`${day(D.updated)} 更新，${s.length} 個來源中 ${ok} 個成功。<a href="#sources">查看來源狀態</a>${old?'<br><span class="bad">資料已超過 24 小時沒有更新，請留意時效。</span>':""}`}
 
 const VIEW={"全球":[0,0,960,470],"亞太":[640,95,300,235],"中東歐洲":[430,35,240,188],"非洲":[400,150,260,204],"美洲":[90,40,360,400]};
 let counts={},levels={};
@@ -139,7 +139,7 @@ async function home(){
   const[l,e,w,s]=await Promise.all(["labels","epidemic","war","status"].map(f=>opt(`data/${f}.json`)));L=l;
   const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc([f.country,...f.with||[]].map(c=>l.countries[c]).join("、"))}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
   fill("#fe",e,"diseases");fill("#fw",w,"war");
-  $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天早上自動查核。`:"尚無資料，第一次自動更新完成後就會顯示。"}
+  $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天自動更新約 5 次。`:"尚無資料，第一次自動更新完成後就會顯示。"}
 
 // 加到主畫面
 let ask=null;const btn=$("#a2hs"),dlg=$("#howto");
@@ -149,13 +149,9 @@ if(btn){
   addEventListener("appinstalled",()=>btn.hidden=true);
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   const ua=navigator.userAgent,android=/Android/.test(ua),inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-  if(standalone)btn.textContent="立即更新";
+  if(standalone)btn.textContent="檢查更新";
   btn.onclick=async()=>{
-    if(standalone){
-      if(!navigator.onLine){btn.textContent="目前離線，無法更新";setTimeout(()=>btn.textContent="立即更新",3000);return}
-      btn.textContent="更新中…";
-      try{await(await navigator.serviceWorker?.getRegistration())?.update();for(const k of await caches.keys())if(k.startsWith("radar-"))await caches.delete(k)}catch{}
-      location.replace(`${location.pathname}?t=${Date.now()}`);return}
+    if(standalone){manual();return}
     if(ask){const a=ask;ask=null;a.prompt();return}
     const steps=inApp?["你正在 LINE 或其他 App 的內建瀏覽器裡，這裡不能加到主畫面",`點右上角或右下角的選單，選「用${ios?" Safari ":"預設瀏覽器"}開啟」`,"開啟後再按一次「加到主畫面」"]
       :ios?["點瀏覽器的「分享」按鈕（方框加向上箭頭）","往下滑，點「加入主畫面」","點右上角「加入」"]
@@ -198,6 +194,19 @@ async function check(){
     if(s&&s!==shown){await show();shown=s}
     else if(D)stamp();
   }finally{busy=false}}
+// 手動檢查：一定要說出結果，沒有新資料時也要講
+async function manual(){
+  const say=t=>$("#upmsg").textContent=t;
+  btn.disabled=true;btn.textContent="檢查中…";say("");
+  try{
+    const[v,a]=await Promise.all([live(),fetch(`data/status.json?t=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    if(!navigator.onLine||!v||!a){say("連不上網站，請確認網路後再試。");return}
+    if(v!==mine){say("發現新版，重新載入中…");location.replace(`${location.pathname}?v=${v}`);return}
+    const before=(shown||"").slice(0,17),s=await version();
+    if(s&&s!==shown){await show();shown=s;say(a.updated!==before?`已換上 ${day(a.updated)} 的新資料。`:"已補上新的英文摘要。")}
+    else say(`已經是最新的了。網站上最新的資料是 ${day(a.updated)}，每天會更新約 5 次。`);
+  }catch{say("檢查失敗，請稍後再試。")}
+  finally{btn.disabled=false;btn.textContent="檢查更新"}}
 // 剛切回來時手機網路可能還沒接上，所以幾秒後再確認一次
 const resume=()=>{if(!document.hidden&&Date.now()-last>5000){check();setTimeout(check,6000)}};
 document.addEventListener("visibilitychange",resume);

@@ -77,3 +77,4 @@ main>section{scroll-margin-top:14px}
 .toc button[aria-current]{color:var(--accent);border-top-color:var(--accent);font-weight:700}
 body:has(.toc){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 #srcs td:nth-child(2),#srcs th:nth-child(2){white-space:nowrap}
+.upmsg{font-size:14px;font-weight:600;margin-top:6px}.upmsg:empty{display:none}.a2hs:disabled{opacity:.6}
