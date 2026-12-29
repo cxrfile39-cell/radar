@@ -4,10 +4,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
 <meta name="theme-color" content="#f2f6f7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15232c" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="雷達">
+<meta property="og:type" content="website"><meta property="og:title" content="雷達：疫情與戰情"><meta property="og:description" content="每天自動整合多語言的疫情與戰情消息"><meta property="og:url" content="https://cxrfile39-cell.github.io/radar/"><meta property="og:image" content="https://cxrfile39-cell.github.io/radar/assets/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css"></head>
 <body class="home" data-page="home">
-<div class="wrap"><header><h1>雷達</h1><p class="stamp" id="stamp">讀取中…</p><button class="a2hs top-btn" id="a2hs">加到主畫面</button><p class="upmsg" id="upmsg" role="status"></p></header>
+<div class="wrap"><header><h1>雷達</h1><p class="stamp" id="stamp">讀取中…</p><div class="acts"><button class="a2hs ghost" id="share">分享</button><button class="a2hs top-btn" id="a2hs">加到主畫面</button></div><p class="upmsg" id="upmsg" role="status"></p></header>
 <div class="home"><a class="door e" href="epidemic.html"><h2>疫情雷達</h2><p>近 3 天焦點</p><ol id="fe"></ol></a><a class="door w" href="war.html"><h2>戰情雷達</h2><p>近 3 天焦點</p><ol id="fw"></ol></a></div></div>
 <footer><div class="wrap"><p>標題保留原文。標籤由關鍵字自動判斷，部分外語新聞的英文摘要由 AI 根據標題與導言產生，兩者都可能有誤，請以原文為準。</p><p><a href="https://github.com/cxrfile39-cell/radar">GitHub 原始碼與來源清單</a></p></div></footer>
+<div class="toast" id="toast" role="status"></div>
 <dialog id="howto"><h2>加到主畫面</h2><ol></ol><button class="a2hs">知道了</button></dialog>
 <script src="assets/app.js"></script></body></html>

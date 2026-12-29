@@ -15,7 +15,7 @@ let L,D,TW,ST,MAP,SUM={},tags,sel="";
 function itemHTML(i){
   const fresh=Date.parse(D.updated)-Date.parse(i.seen)<36e5&&Date.now()-Date.parse(i.date)<1728e5;
   return `<li class="it"><a href="${url(i.url)}" target="_blank" rel="noopener noreferrer" lang="${i.lang}" dir="${i.lang==="ar"?"rtl":"ltr"}">${esc(i.title)}</a>${SUM[i.id]?.[0]?`<p class="sum" lang="en"><small lang="zh-Hant">${SUM[i.id][1]?"AI 英文摘要":"AI 英譯標題"}</small>${esc(SUM[i.id][0])}</p>`:""}
-  <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}</div></li>`}
+  <div class="meta">${fresh?'<span class="new">新</span>':""}<span class="k">${esc(i.name)}</span><span>${KIND[i.kind]}${i.state?`（${esc(L.countries[i.state])}）`:""}</span><span>${LANG[i.lang]||esc(i.lang)}</span><time datetime="${esc(i.date)}">${when(i.date)}</time>${i.countries.map(c=>`<span>${esc(L.countries[c]||c)}</span>`).join("")}${i.tags.map(t=>`<span class="t">${esc(tags[t]||t)}</span>`).join("")}${i.also?`<span>另有 ${i.also.length} 家刊登</span>`:""}<button class="sh" data-u="${url(i.url)}" data-t="${esc(i.title)}" aria-label="分享這則新聞">分享</button></div></li>`}
 
 function stamp(){
   if(!D){$("#stamp").textContent="尚無資料，第一次自動更新完成後就會顯示。";return}
@@ -166,6 +166,23 @@ async function home(){
   const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc([f.country,...f.with||[]].map(c=>l.countries[c]).join("、"))}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
   fill("#fe",e,"diseases");fill("#fw",w,"war");
   $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天自動更新約 5 次。`:"尚無資料，第一次自動更新完成後就會顯示。"}
+
+// 分享：優先開手機的分享選單（LINE、訊息…），沒有的話就複製網址
+let toastT;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2600)}
+async function share(title,link){
+  if(navigator.share){
+    try{await navigator.share({title,url:link});return}
+    catch(e){if(e.name==="AbortError")return} // 使用者自己取消
+  }
+  const msg=`${title}\n${link}`;
+  try{await navigator.clipboard.writeText(msg);toast("已複製標題和網址，可以貼給別人了")}
+  catch{
+    const a=document.createElement("textarea");a.value=msg;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();
+    const ok=document.execCommand("copy");a.remove();ok?toast("已複製標題和網址，可以貼給別人了"):prompt("請複製這個網址",link)}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".sh");if(b){share(b.dataset.t,b.dataset.u);return}
+  if(e.target.closest("#share"))share($('meta[property="og:title"]').content,$('meta[property="og:url"]').content)});
 
 // 加到主畫面
 let ask=null;const btn=$("#a2hs"),dlg=$("#howto");
