@@ -165,7 +165,7 @@ async function home(){
   const[l,e,w,s]=await Promise.all(["labels","epidemic","war","status"].map(f=>opt(`data/${f}.json`)));L=l;
   const fill=(id,d,t)=>{if(d&&l)$(id).innerHTML=d.focus.slice(0,4).map(f=>`<li>${esc([f.country,...f.with||[]].map(c=>l.countries[c]).join("、"))}：${esc(l[t][f.tag])}</li>`).join("")||"<li>近 3 天沒有多來源焦點</li>"};
   fill("#fe",e,"diseases");fill("#fw",w,"war");
-  $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天自動更新約 5 次。`:"尚無資料，第一次自動更新完成後就會顯示。"}
+  $("#stamp").textContent=e?`${day(e.updated)} 更新，${s?s.sources.length+" 個來源中 "+s.sources.filter(x=>x.ok).length+" 個成功":""}。每天自動更新。`:"尚無資料，第一次自動更新完成後就會顯示。"}
 
 // 分享：優先開手機的分享選單（LINE、訊息…），沒有的話就複製網址
 let toastT;
@@ -247,7 +247,7 @@ async function manual(){
     if(v!==mine){say("發現新版，重新載入中…");location.replace(`${location.pathname}?v=${v}`);return}
     const before=(shown||"").slice(0,17),s=await version();
     if(s&&s!==shown){await show();shown=s;say(a.updated!==before?`已換上 ${day(a.updated)} 的新資料。`:"已補上新的英文摘要。")}
-    else say(`已經是最新的了。網站上最新的資料是 ${day(a.updated)}，每天會更新約 5 次。`);
+    else say(`已經是最新的了。網站上最新的資料是 ${day(a.updated)}，每天會自動更新幾次。`);
   }catch{say("檢查失敗，請稍後再試。")}
   finally{btn.disabled=false;btn.textContent="檢查更新"}}
 // 剛切回來時手機網路可能還沒接上，所以幾秒後再確認一次
