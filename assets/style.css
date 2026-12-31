@@ -83,3 +83,4 @@ body:has(.toc){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .a2hs.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:8px 18px}
 .sh{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;padding:8px 10px;margin:-8px -10px -8px auto;cursor:pointer}
 .toast{position:fixed;z-index:9;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);visibility:hidden}.toast.on{visibility:visible}
+.visits{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:13px;color:var(--ink2)}.visits[hidden]{display:none}.visits b{color:var(--ink);font-variant-numeric:tabular-nums}

@@ -184,6 +184,23 @@ document.addEventListener("click",e=>{
   const b=e.target.closest(".sh");if(b){share(b.dataset.t,b.dataset.u);return}
   if(e.target.closest("#share"))share($('meta[property="og:title"]').content,$('meta[property="og:url"]').content)});
 
+// 瀏覽人次（GoatCounter，和其他網站共用 cxrfile2 帳號）。總人次只加雷達的三頁，不含其他網站
+const GC="https://cxrfile2.goatcounter.com",BASE="/radar/",PATHS={home:BASE,epidemic:BASE+"epidemic.html",war:BASE+"war.html"};
+let viewsAt=0;
+async function views(){
+  if(Date.now()-viewsAt<18e5)return;viewsAt=Date.now();
+  const n=(p,q="")=>fetch(`${GC}/counter/${encodeURIComponent(p)}.json${q}`).then(r=>r.status===404?{count:"0"}:r.ok?r.json():Promise.reject()).then(j=>+String(j.count).replace(/\D/g,"")||0);
+  try{
+    const d=new Date(Date.now()+288e5).toISOString().slice(0,10); // 台北的今天
+    const[t,...a]=await Promise.all([n(PATHS[page],`?start=${d}`),...Object.values(PATHS).map(p=>n(p))]);
+    const f=x=>x.toLocaleString("zh-TW");
+    $("#visits").innerHTML=`<span>今日本頁 <b>${f(t)}</b> 人次</span><span>雷達總計 <b>${f(a.reduce((x,y)=>x+y,0))}</b> 人次</span>`;$("#visits").hidden=false;
+  }catch{} // 讀不到就不顯示
+}
+function countVisit(){ // 首頁可能是 /radar/ 或 /radar/index.html，統一記成同一頁
+  window.goatcounter={path:()=>PATHS[page]};
+  const e=document.createElement("script");e.async=true;e.src="https://gc.zgo.at/count.js";e.dataset.goatcounter=GC+"/count";document.head.append(e)}
+
 // 加到主畫面
 let ask=null;const btn=$("#a2hs"),dlg=$("#howto");
 const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
@@ -233,6 +250,7 @@ async function check(){
   try{
     document.querySelectorAll("time").forEach(t=>t.textContent=when(t.dateTime));
     if(await upgrade())return;
+    views();
     const s=await version();
     if(s&&s!==shown){await show();shown=s}
     else if(D)stamp();
@@ -257,4 +275,4 @@ addEventListener("pageshow",e=>{if(e.persisted)resume()});
 addEventListener("online",()=>check());
 setInterval(()=>{if(Date.now()-last>9e5)check()},6e4); // 一直開著時每 15 分鐘檢查
 Promise.all([version(),show()]).then(([s])=>{shown=s});
-upgrade();
+upgrade().then(r=>{if(!r){countVisit();views()}}); // 要重新載入新版時先不計，避免算兩次

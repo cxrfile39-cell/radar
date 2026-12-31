@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="radar-version" content="dev"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>戰情雷達</title><meta name="description" content="每天自動整合多語言的全球衝突、台海印太與民生衝擊消息">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' https://gc.zgo.at;connect-src 'self' https://cxrfile2.goatcounter.com;img-src 'self' data: https://cxrfile2.goatcounter.com;style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
 <meta name="theme-color" content="#f2f6f7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15232c" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="戰情雷達">
 <meta property="og:type" content="website"><meta property="og:title" content="戰情雷達"><meta property="og:description" content="全球衝突、台海印太與民生衝擊的多語消息，每天自動更新"><meta property="og:url" content="https://cxrfile39-cell.github.io/radar/war.html"><meta property="og:image" content="https://cxrfile39-cell.github.io/radar/assets/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css"></head>
 <body class="war" data-page="war">
-<header><div class="wrap"><div class="top"><h1>戰情雷達</h1><nav aria-label="切換雷達"><a href="epidemic.html">疫情</a><a href="war.html" aria-current=page>戰情</a></nav></div><p class="stamp" id="stamp">讀取中…</p><div class="acts"><button class="a2hs ghost" id="share">分享</button><button class="a2hs top-btn" id="a2hs">加到主畫面</button></div><p class="upmsg" id="upmsg" role="status"></p></div></header>
+<header><div class="wrap"><div class="top"><h1>戰情雷達</h1><nav aria-label="切換雷達"><a href="epidemic.html">疫情</a><a href="war.html" aria-current=page>戰情</a></nav></div><p class="stamp" id="stamp">讀取中…</p><div class="acts"><button class="a2hs ghost" id="share">分享</button><button class="a2hs top-btn" id="a2hs">加到主畫面</button></div><p class="upmsg" id="upmsg" role="status"></p><p class="visits" id="visits" hidden></p></div></header>
 <div class="mapbox"><div id="map" data-v="全球"></div></div>
 <div class="wrap"><div class="mapbar"><div class="chips" id="views"></div><div class="key"><span>圓點越大，近 7 天相關報導越多</span></div></div>
 <main class="two"><p class="note wide">戰時消息常有各方宣傳，本站未逐則查證。標為「國營媒體」的來源由括號內國家的政府出資或控制，請對照其他來源閱讀。名單依常見官媒整理，沒有標示不代表獨立。</p>
@@ -19,7 +19,7 @@
 <ul id="list"></ul><button class="more" id="more" hidden>再看 25 則</button></section>
 <section class="wide" id="sources"><h2>來源狀態</h2><p class="sub">失敗的來源會列在最前面，不會用舊資料冒充新資料。</p><div id="srcs"></div></section></main></div>
 <nav class="toc" id="toc" aria-label="目錄"><button data-to="map">地圖</button><button data-to="focusbox">焦點</button><button data-to="lookup">各國</button><button data-to="news">消息</button><button data-to="sources">來源</button></nav>
-<footer><div class="wrap"><p>標題保留原文。標籤由關鍵字自動判斷，部分外語新聞的英文摘要由 AI 根據標題與導言產生，兩者都可能有誤，請以原文為準。</p><p><a href="https://github.com/cxrfile39-cell/radar">GitHub 原始碼與來源清單</a></p></div></footer>
+<footer><div class="wrap"><p>標題保留原文。標籤由關鍵字自動判斷，部分外語新聞的英文摘要由 AI 根據標題與導言產生，兩者都可能有誤，請以原文為準。</p><p>瀏覽人次由 GoatCounter 統計，不使用 cookie，數字最多延遲約 4 小時。</p><p><a href="https://github.com/cxrfile39-cell/radar">GitHub 原始碼與來源清單</a></p></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="howto"><h2>加到主畫面</h2><ol></ol><button class="a2hs">知道了</button></dialog>
 <script src="assets/app.js"></script></body></html>
